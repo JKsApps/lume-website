@@ -1,5 +1,9 @@
 # Histórico do site do Lume
 
+## Painéis do Lume 1.7.1 · 15 de dezembro de 2026
+
+- Capturas reais de Lupa, Seta e efeitos, Gelatina e Idioma e Sobre, em português e em resolução original. O vídeo continua identificado como demonstração da versão 1.4.
+
 ## Interação na demonstração · 15 de dezembro de 2026
 
 - A ponta de cada uma das 12 setas acompanha o movimento também durante arrastos. Clique e Gelatina mantêm o efeito no ponto de ativação.

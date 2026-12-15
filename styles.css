@@ -77,12 +77,15 @@ h3{font-size:25px;letter-spacing:-.025em}
 .chapters p{padding:0 6px 22px 34px}
 .chapters>div:last-child,.sheet,.answers,.timeline{border-bottom:1px solid var(--rule)}
 .product{position:relative}
-#screen{position:relative;display:block;border-radius:15px;overflow:hidden;box-shadow:0 24px 60px #0004,0 0 0 1px #38425a}
-#screen svg,dialog button{background:#152033;border:1px solid #516487;border-radius:7px;position:absolute;right:12px;top:12px;width:36px;height:36px;padding:8px}
+#screen{position:relative;display:block;border-radius:15px;box-shadow:0 24px 60px #0004,0 0 0 1px #38425a}
+#screen img{border-radius:inherit}
+#screen svg,dialog button{background:#152033;border:1px solid #516487;border-radius:7px;width:36px;height:36px;padding:8px}
+#screen svg{position:absolute;right:0;top:calc(100% + 10px)}
 #screen:hover svg{color:var(--mint)}
 figcaption,small{font-size:.875rem;color:var(--soft);line-height:1.5}
-figcaption{margin-top:17px;text-align:center}
-dialog{padding:0;border:1px solid #414e66;border-radius:14px;background:var(--ink);max-width:min(96vw,106vh);max-height:95dvh;overflow:auto}
+figcaption{margin-top:17px;text-align:center;padding-inline:42px;min-height:30px}
+dialog{padding:0;border:1px solid #414e66;border-radius:14px;background:var(--ink);max-width:min(96vw,calc(115dvh - 68px));max-height:95dvh;overflow:auto}
+dialog button{display:block;margin:6px 6px 6px auto}
 dialog::backdrop{background:#02040ad9}
 .band{background:#0d1320;border-block:1px solid var(--rule)}
 .studio{grid-template-columns:minmax(0,.8fr) minmax(0,1.5fr);gap:24px 6%;margin-top:42px}

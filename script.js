@@ -62,7 +62,8 @@ if ($('#stage')) {
       link.closest('div').querySelector('p').hidden = link !== next;
     }
     screen.href = panel.src = next.href;
-    panel.alt = next.childNodes[1].textContent + ' · Lume 1.6.0';
+    $('.product figcaption').textContent = next.dataset.caption;
+    panel.alt = next.textContent.trim().replace(/^\d+/, '') + ' · ' + next.dataset.caption;
   }
   for (const link of all('.chapters a')) link.onclick = event => {
     if (event.ctrlKey || event.metaKey || event.shiftKey) return;
