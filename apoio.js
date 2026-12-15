@@ -21,7 +21,6 @@ function prepararPix({ autorizado, imagem, copiaECola }) {
       !copiaECola.toLowerCase().includes('br.gov.bcb.pix')) return;
 
   const qr = document.getElementById('pix-qr');
-  const codigo = document.getElementById('pix-code');
   // A chave aleatória vem do campo 01 do mesmo QR estático validado.
   const chave = /0014br\.gov\.bcb\.pix0136([a-f\d]{8}-(?:[a-f\d]{4}-){3}[a-f\d]{12})/i.exec(copiaECola);
   if (!chave) return;
@@ -30,14 +29,12 @@ function prepararPix({ autorizado, imagem, copiaECola }) {
 
   // Só exibe o conjunto depois que a imagem local é carregada.
   qr.onload = () => {
-    codigo.value = copiaECola;
     campoChave.value = chave[1];
     document.getElementById('pix-details').hidden = false;
     document.getElementById('pix-state').hidden = true;
     const info = document.getElementById('pix-info');
     info.textContent = info.dataset.ready;
     ativarCopia('pix-key-copy', campoChave, retorno.dataset.ok);
-    ativarCopia('pix-copy', codigo, retorno.dataset.ok);
   };
   qr.src = imagem;
 
@@ -50,7 +47,6 @@ function prepararPix({ autorizado, imagem, copiaECola }) {
         await navigator.clipboard.writeText(campo.value);
         retorno.textContent = mensagem;
       } catch {
-        if (campo === codigo) document.getElementById('pix-manual').open = true;
         campo.focus();
         campo.select();
         retorno.textContent = retorno.dataset.error;

@@ -141,11 +141,12 @@ footer{border-top:1px solid var(--rule)}
 .narrow h2{font-size:28px;margin:0 0 15px}
 .narrow article{margin-top:36px;padding-top:32px}
 .narrow p{font-size:1.1rem}
-#pix-details{display:grid;grid-template-columns:32% 1fr;gap:32px;align-items:start;margin-top:26px}
+#pix-details{display:grid;grid-template-columns:minmax(180px,240px) minmax(0,1fr);gap:32px;align-items:center;margin-top:26px}
 #pix-qr{background:white;padding:14px;border-radius:10px}
-#pix-details .actions{gap:10px;margin:12px 0}
-#pix-feedback{font-size:.95rem;color:var(--mint);min-height:1.7em}
-#pix-manual summary{display:flex;align-items:center;padding:12px 0}
+#pix-details .actions{margin:16px 0 6px}
+#pix-key{resize:none}
+#pix-key-copy:hover{color:#032624}
+#pix-feedback{font-size:.875rem;color:var(--mint);min-height:1.7em;margin-top:6px}
 textarea{font:15px/1.45 var(--mono);resize:vertical}
 #paypal-link[aria-disabled]{display:none}
 @media(max-width:1120px){

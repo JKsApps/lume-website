@@ -1,5 +1,10 @@
 # Histórico do site do Lume
 
+## Simplificação do Pix · 15 de dezembro de 2026
+
+- Mantidos QR Code e chave original, com um único botão de cópia e confirmação discreta nos cinco idiomas. PayPal continua indisponível, indicado como disponível em breve.
+- Layout responsivo e contraste do botão revisados.
+
 ## Revisão do site · 15 de dezembro de 2026
 
 - Navegação em cinco idiomas, URLs diretas, histórico localizado, ajuda, privacidade e apoio voluntário.
