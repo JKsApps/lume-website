@@ -2,9 +2,13 @@
 
 Procedimento manual para o responsável pelo projeto. Execute somente quando decidir publicar. O site é estático e usa o domínio fornecido pelo GitHub. O [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) está disponível para repositórios públicos no GitHub Free.
 
+## Correção para a versão publicada com imagens na raiz
+
+Envie juntos index.html, apoio.html, privacidade.html, script.js, apoio.js e styles.css para a raiz. Preserve os 31 arquivos gráficos na mesma pasta. Teste pelas URLs públicas após a implantação.
+
 ## 1. Separar site e programa
 
-1. Extraia o ZIP completo do site em uma pasta vazia. Confirme que `index.html`, `styles.css`, `script.js`, `apoio.html`, `apoio.js`, `privacidade.html`, `.nojekyll`, os quatro documentos Markdown e `assets/` estão na raiz.
+1. Extraia o ZIP completo do site em uma pasta vazia. Confirme que `index.html`, `styles.css`, `script.js`, `apoio.html`, `apoio.js`, `privacidade.html`, `.nojekyll`, os quatro documentos Markdown e as imagens estão na raiz.
 2. Guarde em outra pasta o instalador, o ZIP portátil e o manifesto exclusivo dos dois arquivos. A pasta local preparada para isso chama-se `lume-release-publico-1.6.0`.
 3. Nunca envie a pasta de trabalho inteira, o repositório privado do Lume, arquivos .rs, o ZIP de código-fonte do programa ou o manifesto privado. O GitHub disponibiliza [arquivos de código-fonte da tag](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases). A tag pública deve conter apenas o site.
 4. Revise o conteúdo antes de publicar. Todos os arquivos da raiz pública poderão ser lidos por terceiros.
@@ -15,7 +19,7 @@ Acesse a conta **JKsApps**. Em **New repository**, escolha **lume-website** e **
 
 ### Pelo navegador
 
-Abra **uploading an existing file** ou **Add file → Upload files**. Arraste o conteúdo extraído, preservando `assets/`. Verifique que não surgiu uma pasta duplicada e que `index.html` aparece na raiz. Confirme o commit na branch **main**. Se o arquivo oculto não tiver sido enviado, use **Add file → Create new file**, digite `.nojekyll` e salve-o com uma linha vazia.
+Abra **uploading an existing file** ou **Add file → Upload files**. Arraste o conteúdo extraído, com os arquivos gráficos diretamente na raiz. Verifique que não surgiu uma pasta duplicada e que `index.html` aparece na raiz. Confirme o commit na branch **main**. Se o arquivo oculto não tiver sido enviado, use **Add file → Create new file**, digite `.nojekyll` e salve-o com uma linha vazia.
 
 ### Alternativa com Git
 
@@ -24,7 +28,7 @@ Para um repositório remoto **novo e vazio**, abra o PowerShell na raiz extraíd
 ```powershell
 Get-ChildItem -Force
 git init -b main
-git add -- index.html apoio.html apoio.js privacidade.html styles.css script.js assets .nojekyll AGENTS.md CHANGELOG.md README.md PUBLICACAO.md
+git add -- index.html apoio.html apoio.js privacidade.html styles.css script.js *.webp *.png *.svg *.jpg .nojekyll AGENTS.md CHANGELOG.md README.md PUBLICACAO.md
 git status --short
 git diff --cached --stat
 ```
@@ -60,8 +64,8 @@ Abra o PowerShell na pasta separada dos três arquivos públicos e execute a con
 
 ```powershell
 $esperados = @{
-  'Lume-1.6.0-Portatil-Windows-x64.zip' = '7e2c3ef6d0f1443399f9525ac22e9a1c524017ca0b353ab933d60c59c0f05a2d'
-  'Lume-1.6.0-Instalador-Windows-x64.exe' = '3a2a6b94e98d514f0fa458181f0b3f28e403d836d821b74ff18b1513250aa624'
+  'Lume-1.6.0-Portatil-Windows-x64.zip' = '83fdc48695f0e0abd3c47e42750506f8a426dcfc4cbf14f2ba2319fc7fe1260a'
+  'Lume-1.6.0-Instalador-Windows-x64.exe' = '0baf80a8cc35d507a9aceabe80d50f4289a396c685ff6d94a6ae6e0bb8aabab8'
 }
 $linhas = @(Get-Content -LiteralPath .\SHA256SUMS.txt -ErrorAction Stop)
 if ($linhas.Count -ne 2) { throw 'Manifesto incorreto' }
@@ -104,15 +108,15 @@ Somente após essa confirmação, o responsável poderá configurar o endereço 
 
 ### Atualização da página de apoio
 
-Para atualizar a edição com os dois cartões desabilitados, adicione **assets/pix-qrcode.png** e substitua **apoio.html**, **apoio.js**, **styles.css** e **privacidade.html**. Sincronize os quatro documentos Markdown. Preserve os links de download já configurados. Se partir da edição com botão genérico, atualize também **script.js**, mantendo os valores confirmados de download.
+Para atualizar a edição com os dois cartões desabilitados, adicione **pix-qrcode.png** e substitua **apoio.html**, **apoio.js**, **styles.css** e **privacidade.html**. Sincronize os quatro documentos Markdown. Preserve os links de download já configurados. Se partir da edição com botão genérico, atualize também **script.js**, mantendo os valores confirmados de download.
 
 O objeto **contribuicoes** em **apoio.js** contém a configuração pública. O Pix está autorizado com a imagem original e o conteúdo completo extraído dela. A chave vem desse mesmo código. O PayPal permanece com autorização falsa e URL nula.
 
-O QR Code atual tem SHA-256 **650c6c82466aa8454762fa4132bd6039a6c0c35f2038b50daab1b26cf910771e**. Confira o arquivo com `Get-FileHash .\assets\pix-qrcode.png -Algorithm SHA256`. O conteúdo Pix torna públicos a chave, o nome e a cidade do recebedor. Não acrescente credenciais ou dados bancários privados.
+O QR Code atual tem SHA-256 **650c6c82466aa8454762fa4132bd6039a6c0c35f2038b50daab1b26cf910771e**. Confira o arquivo com `Get-FileHash .\pix-qrcode.png -Algorithm SHA256`. O conteúdo Pix torna públicos a chave, o nome e a cidade do recebedor. Não acrescente credenciais ou dados bancários privados.
 
 Para trocar os dados, desative primeiro o método correspondente. Verifique o material oficial antes de reativá-lo.
 
-- **Pix** — use somente a imagem oficial do QR Code em PNG ou WebP, com nome simples e sem espaços, dentro de `assets/`. Em `pix.imagem`, indique o caminho relativo. Em `pix.copiaECola`, use o código completo fornecido para esse mesmo QR Code. Confira o conteúdo público dos dois, a correspondência e o destinatário antes de autorizar. O site faz uma verificação básica do formato e só exibe o conjunto quando a imagem carrega. Não decodifica a imagem nem confirma a titularidade.
+- **Pix** — use somente a imagem oficial do QR Code em PNG ou WebP, com nome simples e sem espaços, na raiz do site. Em `pix.imagem`, indique o caminho relativo. Em `pix.copiaECola`, use o código completo fornecido para esse mesmo QR Code. Confira o conteúdo público dos dois, a correspondência e o destinatário antes de autorizar. O site faz uma verificação básica do formato e só exibe o conjunto quando a imagem carrega. Não decodifica a imagem nem confirma a titularidade.
 - **PayPal** — em `paypal.url`, use somente um endereço público HTTPS oficial e aprovado. A página aceita formatos restritos de perfil ou contribuição nos domínios paypal.com e paypal.me, incluindo www. Se o endereço oficial não se enquadrar, mantenha o botão inativo até a revisão do formato. Não use links temporários de sessão.
 - **Conferência** — altere `autorizado` para `true` apenas no método já confirmado. Teste a cópia e a seleção manual do código, confira o destino externo e valide a navegação com teclado e celular, sem efetuar pagamentos. O visitante nunca precisa contribuir para usar o Lume.
 - **Desativação** — retorne o campo correspondente para `false`, restaure os valores `null` e remova do site o arquivo de QR Code que estiver fora de uso. Desabilitar um controle não torna privados os dados publicados.
