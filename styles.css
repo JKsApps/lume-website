@@ -35,7 +35,7 @@ summary::-webkit-details-marker{display:none}
 .button.small svg{width:17px}
 .button:hover{background:#24304a;border-color:#8c9ab0;color:white}
 .primary,.packages article:first-child .button{color:#032624;background:var(--mint);border-color:var(--mint)}
-.primary:hover,.packages article:first-child .button:hover{background:#98ffea}
+.primary:hover,.packages article:first-child .button:hover{background:#98ffea;color:#032624}
 #menu{width:42px;height:42px}
 .hero{overflow:hidden;position:relative;border-bottom:1px solid var(--rule);background:radial-gradient(ellipse 40% 66% at 73% 49%,#13203960,transparent)}
 .split{display:grid;grid-template-columns:48fr 52fr;align-items:center;min-height:clamp(575px,45vw,690px);padding-block:48px}

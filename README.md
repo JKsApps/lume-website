@@ -33,3 +33,5 @@ Abra index-pt-br.html diretamente ou use um servidor de teste limitado a esta pa
 5. Compare os downloads a release.json, ao manifesto e a Latest. Confira a implantação, o sitemap, os links por idioma e o contrato exato de update.json.
 
 Não inclua neste repositório ferramentas privadas, binários, registros ou fontes do aplicativo.
+
+A página 404.html mantém a navegação do site em endereços inexistentes. As variantes 404 por idioma usam noindex e ficam fora do sitemap. A base dos recursos permanece em /lume-website/, inclusive em subpastas.

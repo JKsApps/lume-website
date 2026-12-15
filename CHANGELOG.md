@@ -1,5 +1,11 @@
 # Histórico do site do Lume
 
+## Acabamento final · 15 de dezembro de 2026
+
+- Página 404 com cinco idiomas, navegação consistente e suporte a endereços inexistentes em subpastas.
+- Metadados Open Graph e Twitter completos, dimensões da imagem social e tipo e tamanho do favicon explícitos.
+- Contraste dos botões de download ao passar o mouse corrigido. Política de privacidade ajustada ao botão único do Pix.
+
 ## Simplificação do Pix · 15 de dezembro de 2026
 
 - Mantidos QR Code e chave original, com um único botão de cópia e confirmação discreta nos cinco idiomas. PayPal continua indisponível, indicado como disponível em breve.
