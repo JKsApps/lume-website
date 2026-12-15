@@ -64,7 +64,7 @@ function gallery() {
       dock.querySelector('[aria-pressed=true]').setAttribute('aria-pressed', 'false');
       button.setAttribute('aria-pressed', 'true');
       const pointer = find('#featured');
-      pointer.src = 'assets/h' + button.dataset.id + '.webp';
+      pointer.src = 'h' + button.dataset.id + '.webp';
       pointer.alt = 'Ponteiro ' + button.getAttribute('aria-label');
     };
   }
@@ -173,8 +173,8 @@ function demo() {
   }
 
   function select() {
-    arrow.src = 'assets/p' + pointer.value + '.webp';
-    stamp.src = 'assets/r' + trail.value + '.webp';
+    arrow.src = 'p' + pointer.value + '.webp';
+    stamp.src = 'r' + trail.value + '.webp';
     staticView();
   }
   arrow.onload = stamp.onload = request;

@@ -1,11 +1,11 @@
 'use strict';
 
 // Somente dados públicos, conferidos e autorizados pelo responsável.
-// A imagem do Pix deve ser um arquivo local em assets/. Nunca inclua segredos.
+// A imagem do Pix deve ser um arquivo local na raiz. Nunca inclua segredos.
 const contribuicoes = Object.freeze({
   pix: Object.freeze({
     autorizado: true,
-    imagem: 'assets/pix-qrcode.png',
+    imagem: 'pix-qrcode.png',
     copiaECola: "00020126580014BR.GOV.BCB.PIX0136b00c2eca-02e6-4665-8b6f-0de60800132e5204000053039865802BR5924Jeiel Serugue dos Santos6009SAO PAULO621405103EvqO0GDQ263045C8F"
   }),
   paypal: Object.freeze({
@@ -16,7 +16,7 @@ const contribuicoes = Object.freeze({
 
 function prepararPix({ autorizado, imagem, copiaECola }) {
   if (autorizado !== true ||
-      typeof imagem !== 'string' || !/^assets\/[\w-]+\.(png|webp)$/i.test(imagem) ||
+      typeof imagem !== 'string' || !/^[\w-]+\.(png|webp)$/i.test(imagem) ||
       typeof copiaECola !== 'string' || !/^000201[^\r\n]+6304[\da-f]{4}$/i.test(copiaECola) ||
       !copiaECola.toLowerCase().includes('br.gov.bcb.pix')) return;
 
