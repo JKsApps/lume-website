@@ -7,7 +7,7 @@ Site oficial do Lume, em português do Brasil. Projeto estático preparado para 
 ## Estado desta entrega
 
 - As páginas previstas são [Início](https://jksapps.github.io/lume-website/), [Apoio](https://jksapps.github.io/lume-website/apoio.html) e [Privacidade](https://jksapps.github.io/lume-website/privacidade.html). Esses endereços são metadados de publicação. A entrega local não confirma que o site está no ar.
-- O botão principal leva a Downloads. Os quatro links externos de distribuição seguem inativos. O Pix está habilitado na página de apoio e o PayPal permanece indisponível.
+- O botão principal leva a Downloads. Os três anexos da 1.6.1 foram verificados e estão vinculados diretamente no HTML. O histórico de versões continua disponível. O Pix está habilitado na página de apoio e o PayPal permanece indisponível.
 - O site é independente do código-fonte privado do aplicativo. Os binários públicos ficam nos anexos de uma versão do GitHub Releases.
 
 ## Prévia local
@@ -29,8 +29,8 @@ Abra [a prévia local](http://127.0.0.1:8000/). Encerre com Ctrl+C. Para testar 
 | `apoio.js` | Configuração pública única e controles de Pix e PayPal, carregados somente na página de apoio |
 | `privacidade.html` | Tratamento de dados do site e do aplicativo |
 | `styles.css` | Layout responsivo, contraste, foco e movimento reduzido |
-| `script.js` | Destinos verificados, menu móvel, seletores, ampliação e prévia em Canvas |
-| `assets/` | Ícone, desenhos do Lume, arte de fundo e cartão social |
+| `script.js` | Menu móvel, seletores, ampliação e prévia em Canvas |
+| `*.png`, `*.jpg`, `*.svg`, `*.webp` | Ícone, desenhos do Lume, arte de fundo e cartão social |
 | `.nojekyll` | Publicação direta dos arquivos estáticos |
 | `PUBLICACAO.md` | Instruções de publicação, atualização e reversão |
 | `AGENTS.md` e `CHANGELOG.md` | Regras de manutenção e histórico do site |

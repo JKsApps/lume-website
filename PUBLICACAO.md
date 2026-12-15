@@ -2,14 +2,14 @@
 
 Procedimento manual para o responsável pelo projeto. Execute somente quando decidir publicar. O site é estático e usa o domínio fornecido pelo GitHub. O [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) está disponível para repositórios públicos no GitHub Free.
 
-## Correção para a versão publicada com imagens na raiz
+## Atualização 1.6.1
 
-Envie juntos index.html, apoio.html, privacidade.html, script.js, apoio.js e styles.css para a raiz. Preserve os 31 arquivos gráficos na mesma pasta. Teste pelas URLs públicas após a implantação.
+Envie index.html, privacidade.html, script.js, CHANGELOG.md, PUBLICACAO.md e README.md para a raiz. Preserve imagens e arquivos de apoio.
 
 ## 1. Separar site e programa
 
 1. Extraia o ZIP completo do site em uma pasta vazia. Confirme que `index.html`, `styles.css`, `script.js`, `apoio.html`, `apoio.js`, `privacidade.html`, `.nojekyll`, os quatro documentos Markdown e as imagens estão na raiz.
-2. Guarde em outra pasta o instalador, o ZIP portátil e o manifesto exclusivo dos dois arquivos. A pasta local preparada para isso chama-se `lume-release-publico-1.6.0`.
+2. Guarde em outra pasta o instalador, o ZIP portátil e o manifesto exclusivo dos dois arquivos. A pasta local preparada para isso chama-se `lume-release-publico-1.6.1`.
 3. Nunca envie a pasta de trabalho inteira, o repositório privado do Lume, arquivos .rs, o ZIP de código-fonte do programa ou o manifesto privado. O GitHub disponibiliza [arquivos de código-fonte da tag](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases). A tag pública deve conter apenas o site.
 4. Revise o conteúdo antes de publicar. Todos os arquivos da raiz pública poderão ser lidos por terceiros.
 
@@ -58,14 +58,14 @@ Para um repositório existente, clone a versão pública em uma pasta limpa, rev
 
 Se aparecer 404, confira o estado da implantação, a branch, a pasta e as maiúsculas dos nomes. O caminho do projeto é `/lume-website/`. Não coloque o ZIP fechado na raiz.
 
-## 4. Verificar os anexos da 1.6.0
+## 4. Verificar os anexos da 1.6.1
 
-Abra o PowerShell na pasta separada dos três arquivos públicos e execute a conferência abaixo. Interrompa a publicação se algum resultado divergir. Os executáveis 1.6.0 não têm assinatura digital. A comparação só é útil se a referência for confiável.
+Abra o PowerShell na pasta separada dos três arquivos públicos e execute a conferência abaixo. Interrompa a publicação se algum resultado divergir. Os executáveis 1.6.1 não têm assinatura digital. A comparação só é útil se a referência for confiável.
 
 ```powershell
 $esperados = @{
-  'Lume-1.6.0-Portatil-Windows-x64.zip' = '83fdc48695f0e0abd3c47e42750506f8a426dcfc4cbf14f2ba2319fc7fe1260a'
-  'Lume-1.6.0-Instalador-Windows-x64.exe' = '0baf80a8cc35d507a9aceabe80d50f4289a396c685ff6d94a6ae6e0bb8aabab8'
+  'Lume-1.6.1-Portatil-Windows-x64.zip' = 'f38cd6555ff28a2a785c15a6cb7c767197d0c81876c82b3ec3697a620b997952'
+  'Lume-1.6.1-Instalador-Windows-x64.exe' = '2e415c51ee0150e4a2d74de1c5e57cbc0d859872102f73858b52c1150c47fe1c'
 }
 $linhas = @(Get-Content -LiteralPath .\SHA256SUMS.txt -ErrorAction Stop)
 if ($linhas.Count -ne 2) { throw 'Manifesto incorreto' }
@@ -81,24 +81,15 @@ foreach ($nome in $esperados.Keys) {
 ## 5. Disponibilizar pelo GitHub Releases
 
 1. No repositório público **JKsApps/lume-website**, abra **Releases → Draft a new release** ou **Create a new release**. Consulte o [guia de versões do GitHub](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository).
-2. Crie a tag pública **v1.6.0** com destino **main** do site. Se a tag já existir, confira a versão existente e evite mover a tag. O título sugerido é **Lume 1.6.0 para Windows 11 x64**.
+2. Crie a tag pública **v1.6.1** com destino **main** do site. Se a tag já existir, confira a versão existente e evite mover a tag. O título sugerido é **Lume 1.6.1 para Windows 11 x64**.
 3. Descreva as novidades, explique a diferença entre instalador e portátil e avise sobre a ausência de assinatura e a conferência SHA-256. Esclareça que os arquivos automáticos de código-fonte são do site.
 4. Anexe individualmente os dois arquivos verificados e **SHA256SUMS.txt**. Preserve os nomes exatos. Não envie a pasta inteira nem um ZIP adicional contendo os três arquivos.
 5. Revise em **Save draft**. Quando autorizar a disponibilização pública, escolha **Publish release**. Em uma janela privada, baixe outra vez os três anexos em uma pasta vazia e repita a etapa 4.
 6. Copie o endereço original de cada link na lista de anexos do GitHub. Evite copiar endereços temporários de redirecionamento. Copie também a URL da lista de todas as versões.
 
-## 6. Liberar os controles do site
+## 6. Conferir os controles
 
-Em `script.js`, substitua os quatro valores `null` correspondentes pelas URLs confirmadas, entre aspas. Não presuma URLs antecipadamente.
-
-| Chave | Destino |
-|---|---|
-| `portable` | Anexo ZIP portátil |
-| `installer` | Anexo EXE instalador |
-| `hashes` | Manifesto SHA256SUMS.txt |
-| `history` | Página geral de Releases do repositório público |
-
-O validador exige HTTPS, o repositório com a grafia indicada, a tag e os nomes da versão. Os binários dependem do link do manifesto. Teste a cópia editada localmente, envie a alteração de `script.js` para **main** e confira a implantação. Verifique os quatro botões no site e repita a conferência dos arquivos baixados pelos links. Os links não são consultados automaticamente.
+Os links da versão v1.6.1 já foram validados. Nas próximas versões, confira os anexos e atualize os endereços, tamanhos e hashes na seção Downloads de index.html. Teste também sem JavaScript.
 
 ## 7. Apoio voluntário
 
@@ -123,6 +114,6 @@ Para trocar os dados, desative primeiro o método correspondente. Verifique o ma
 
 ## 8. Atualizar ou reverter
 
-Para cada nova versão, atualize nomes, tag, tamanhos, manifesto, textos, capturas e dados medidos. Deixe os destinos ainda não validados em `null`. Preserve a página de apoio, mantenha as versões anteriores acessíveis e registre a mudança em CHANGELOG.md. Execute a lista de testes do README.
+Para cada nova versão, atualize nomes, tag, tamanhos, manifesto, textos, capturas e dados medidos. Mantenha os destinos ainda não validados sem href. Preserve a página de apoio, mantenha as versões anteriores acessíveis e registre a mudança em CHANGELOG.md. Execute a lista de testes do README.
 
-Se um link falhar, desative a chave afetada e envie a correção para **main**. Se a integridade de um binário for questionada, suspenda os downloads, revise a versão no GitHub Releases e aguarde nova verificação. Para desfazer uma publicação do site, reverta o commit problemático com um novo commit, sem apagar o histórico.
+Se um link falhar, remova o endereço afetado e envie a correção para **main**. Se a integridade de um binário for questionada, suspenda os downloads, revise a versão no GitHub Releases e aguarde nova verificação. Para desfazer uma publicação do site, reverta o commit problemático com um novo commit, sem apagar o histórico.

@@ -1,45 +1,5 @@
 'use strict';
 
-// Preencher somente com os endereços confirmados após a publicação.
-const links = Object.freeze({
-  portable: null,
-  installer: null,
-  history: null,
-  hashes: null
-});
-
-const files = {
-  portable: 'Lume-1.6.0-Portatil-Windows-x64.zip',
-  installer: 'Lume-1.6.0-Instalador-Windows-x64.exe',
-  hashes: 'SHA256SUMS.txt'
-};
-
-function approved(key) {
-  if (!links[key]) return null;
-  try {
-    const url = new URL(links[key]);
-    if (url.protocol !== 'https:' || url.username || url.password || url.port) return null;
-    const root = '/JKsApps/lume-website/releases';
-    const path = key === 'history' ? root : root + '/download/v1.6.0/' + files[key];
-    if (url.origin === 'https://github.com' && url.pathname === path && !url.search && !url.hash) return url.href;
-  } catch { /* Um endereço inválido mantém o controle indisponível. */ }
-  return null;
-}
-
-function enableLinks() {
-  const buttons = [...document.querySelectorAll('[data-link]')];
-  const ready = approved('hashes');
-  for (const button of buttons) {
-    const key = button.dataset.link;
-    const url = approved(key);
-    if (!url || (files[key] && !ready)) continue;
-    button.href = url;
-    button.removeAttribute('aria-disabled');
-  }
-  const notice = document.querySelector('.notice');
-  if (notice && buttons.every(button => button.hasAttribute('href'))) notice.hidden = true;
-}
-
 const find = selector => document.querySelector(selector);
 const menu = find('#menu');
 function toggleMenu(open) {
@@ -54,7 +14,7 @@ document.addEventListener('keydown', event => {
     menu.focus();
   }
 });
-enableLinks();
+
 
 function gallery() {
   const dock = find('.dock');

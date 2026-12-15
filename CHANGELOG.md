@@ -1,5 +1,13 @@
 # Histórico do site do Lume
 
+## Lume 1.6.1 · 15 de dezembro de 2026
+
+- Versão, tamanhos, instalação, correções e hashes atualizados. As medições de consumo e as imagens do painel continuam identificadas como 1.6.0. Os três anexos da versão v1.6.1 foram baixados e conferidos por tamanho e SHA-256. Os links funcionam sem JavaScript.
+
+## Correção de caminhos no GitHub Pages
+
+- Os 31 recursos gráficos ficam na raiz, junto de index.html. Caminhos relativos atualizados nas páginas, na folha de estilo e nos scripts. O cartão de compartilhamento usa o endereço absoluto do projeto.
+
 ## 15 de dezembro de 2026 · Pix habilitado localmente
 
 - QR Code original preservado. Chave aleatória e CRC-16 conferidos localmente. O Pix Copia e Cola reproduz o conteúdo da imagem, sem valor fixo.
