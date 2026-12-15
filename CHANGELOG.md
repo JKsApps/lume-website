@@ -1,5 +1,11 @@
 # Histórico do site do Lume
 
+## Lume 1.7.1 · 15 dez 2026
+
+- A gelatina acompanha a área sob o clique enquanto menus e janelas desaparecem, sem manter a imagem do início da animação.
+- O Lume renova apenas a região da deformação e descarta capturas de cliques anteriores. A física, a duração e os controles permanecem iguais.
+- A captura da gelatina sem lupa termina com o efeito. Os modos Texto nítido e lupa nativa mantêm suas próprias formas de ampliação.
+
 ## Lume 1.7.0 · 15 dez 2026
 
 - Escolha português do Brasil, inglês, espanhol, chinês simplificado ou russo pelo globo. A mudança é imediata e mantém os efeitos ativos.
