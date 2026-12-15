@@ -1,218 +1,132 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
-  <meta name="referrer" content="no-referrer">
-  <meta name="theme-color" content="#090d18">
-  <title>Lume 1.7.1 — Ponteiros, efeitos e lupa para Windows 11</title>
-  <meta name="description" content="Personalize o cursor do Windows 11 com 12 ponteiros, sete rastros, gelatina ao clicar e lupa de alta precisão. Conheça o Lume, gratuito e sem anúncios.">
-  <link rel="canonical" href="https://jksapps.github.io/lume-website/">
-  <meta property="og:type" content="website">
-  <meta property="og:locale" content="pt_BR">
-  <meta property="og:site_name" content="Lume">
-  <meta property="og:title" content="Lume 1.7.1 — Ponteiros, efeitos e lupa para Windows 11">
-  <meta property="og:description" content="Personalize o cursor do Windows 11 com 12 ponteiros, sete rastros, gelatina ao clicar e lupa de alta precisão. Conheça o Lume, gratuito e sem anúncios.">
-  <meta property="og:url" content="https://jksapps.github.io/lume-website/">
-  <meta property="og:image" content="https://jksapps.github.io/lume-website/social.jpg">
-  <meta property="og:image:alt" content="Lume para Windows com o ponteiro Aurora">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="icon" href="lume.png">
-  <link rel="stylesheet" href="styles.css?v=pages-2">
-  <script defer src="script.js?v=1.7.1-release"></script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; media-src 'self'; base-uri 'none'; form-action 'none'; connect-src 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#090d18">
+<title>Lume 1.7.1 — Cursor, efeitos e lupa para Windows 11</title>
+<meta name="description" content="O Lume personaliza o ponteiro do Windows com rastros, efeitos de clique e uma lupa de precisão. Gratuito e sem anúncios.">
+<link rel="canonical" href="https://jksapps.github.io/lume-website/index-pt-br.html">
+<link rel="alternate" hreflang="x-default" href="https://jksapps.github.io/lume-website/index.html">
+<link rel="alternate" hreflang="pt-BR" href="https://jksapps.github.io/lume-website/index-pt-br.html">
+<link rel="alternate" hreflang="en" href="https://jksapps.github.io/lume-website/index-en.html">
+<link rel="alternate" hreflang="es" href="https://jksapps.github.io/lume-website/index-es.html">
+<link rel="alternate" hreflang="zh-CN" href="https://jksapps.github.io/lume-website/index-zh-cn.html">
+<link rel="alternate" hreflang="ru" href="https://jksapps.github.io/lume-website/index-ru.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Lume 1.7.1 — Cursor, efeitos e lupa para Windows 11">
+<meta property="og:description" content="O Lume personaliza o ponteiro do Windows com rastros, efeitos de clique e uma lupa de precisão. Gratuito e sem anúncios.">
+<meta property="og:url" content="https://jksapps.github.io/lume-website/index-pt-br.html">
+<meta property="og:image" content="https://jksapps.github.io/lume-website/social.jpg">
+<meta property="og:image:alt" content="Lume · Aurora">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="lume.png">
+<script src="idioma.js"></script><script type="application/ld+json">{"@context":"https://schema.org/","@type":"SoftwareApplication","name":"Lume","softwareVersion":"1.7.1","operatingSystem":"Windows 11 x64","applicationCategory":"UtilitiesApplication","inLanguage":["pt-BR","en","es","zh-CN","ru"],"offers":{"@type":"Offer","price":"0","priceCurrency":"BRL"}}</script>
+<link rel="stylesheet" href="styles.css">
+<script defer src="script.js"></script>
 </head>
 <body id="inicio">
-<a class="skip btn" href="#conteudo">Ir ao conteúdo</a>
-<header>
-  <div class="wrap top">
-    <a class="brand" href="#inicio" aria-label="Lume, página inicial"><img width="42" height="42" src="lume.png" alt="">Lume</a>
-    <button type="button" hidden id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu de navegação"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
-    <nav id="nav" aria-label="Principal">
-      <a href="#recursos">Recursos</a>
-      <a href="#demonstracao">Demonstração</a>
-      <a href="#desempenho">Desempenho</a>
-      <a href="#faq">Dúvidas</a>
-    </nav>
-    <a class="btn support" href="apoio.html"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8l8.8 8 8.8-8a5.5 5.5 0 0 0 0-7.8Z"/></svg>Apoiar o Lume</a>
-  </div>
-</header>
+<a class="skip" href="#conteudo">Pular para o conteúdo</a>
+<header><div class="wrap bar">
+<a class="brand" href="#inicio"><img width="38" height="38" src="lume.png" alt="">Lume</a>
+<nav id="nav" aria-label="Menu principal">
+<a href="#recursos">Recursos</a><a href="#demonstracao">Demonstração</a><a href="#desempenho">Tecnologia</a><a href="#faq">Ajuda</a><a href="apoio-pt-br.html">Apoiar</a>
+</nav>
+<details class="languages"><summary aria-label="Idioma"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12h18M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 3q-8 9 0 18 8-9 0-18"/></svg><span>PT</span><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></summary><div><a lang="pt-BR" hreflang="pt-BR" href="index-pt-br.html" aria-current="page">Português (Brasil)</a><a lang="en" hreflang="en" href="index-en.html">English</a><a lang="es" hreflang="es" href="index-es.html">Español</a><a lang="zh-CN" hreflang="zh-CN" href="index-zh-cn.html">简体中文</a><a lang="ru" hreflang="ru" href="index-ru.html">Русский</a></div></details>
+<a class="button small" href="#downloads">Baixar<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg></a>
+<button hidden id="menu" aria-expanded="false" aria-controls="nav" aria-label="Menu principal"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+</div></header>
 <main id="conteudo">
-<section class="hero" aria-labelledby="slogan">
-  <div class="wrap">
-    <div class="pitch">
-      <a class="version" href="#versoes"><i></i>Lume 1.7.1 <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-      <h1 id="slogan">Seu cursor,<br><span>do seu jeito.</span></h1>
-      <p>Personalize o ponteiro do Windows com rastros de luz, efeitos de clique e uma lupa de alta precisão.</p>
-      <div class="actions">
-        <a class="btn primary" href="#downloads"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Baixar grátis</a>
-        <a class="btn" href="#demonstracao"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4a1 1 0 0 1 1.5-.85l13 8a1 1 0 0 1 0 1.7l-13 8A1 1 0 0 1 6 20Z"/></svg>Ver demonstração</a>
-      </div>
-      <div class="platform"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M2 2h9v9H2zM13 2h9v9h-9zM2 13h9v9H2zM13 13h9v9h-9z"/></svg>Windows 11 x64 <b>·</b> Gratuito <b>·</b> Sem anúncios</div>
-    </div>
-    <div class="scene">
-      <img id="featured" width="448" height="448" alt="Ponteiro Aurora" src="h1.webp" fetchpriority="high">
-      <div class="dock" hidden role="group" aria-label="Escolha um ponteiro para visualizar">
-        <button type="button" aria-pressed="true" aria-label="Aurora" title="Aurora" data-id="1"><img width="38" height="38" alt="" src="p1.webp"></button>
-        <button type="button" aria-pressed="false" aria-label="Prisma" title="Prisma" data-id="2"><img width="38" height="38" alt="" src="p2.webp"></button>
-        <button type="button" aria-pressed="false" aria-label="Safira" title="Safira" data-id="7"><img width="38" height="38" alt="" src="p7.webp"></button>
-        <button type="button" aria-pressed="false" aria-label="Gatinho" title="Gatinho" data-id="11"><img width="38" height="38" alt="" src="p11.webp"></button>
-        <button type="button" aria-pressed="false" aria-label="Pluma" title="Pluma" data-id="12"><img width="38" height="38" alt="" src="p12.webp"></button>
-      </div>
-    </div>
-  </div>
-</section>
-<section class="wrap features" id="recursos" aria-labelledby="features-title">
-  <h2 id="features-title" class="sr">Recursos do Lume</h2>
-  <article>
-    <div class="art pointers" aria-hidden="true"><img alt="" width="70" height="70" src="p10.webp"><img alt="" width="70" height="70" src="p1.webp"><img alt="" width="70" height="70" src="p2.webp"></div>
-    <h3>12 ponteiros</h3>
-    <p>Escolha o desenho, a cor e o tamanho da seta, de 24 a 80 px.</p>
-  </article>
-  <article>
-    <div class="art paws" aria-hidden="true"><img alt="" width="44" height="44" src="r6.webp"><img alt="" width="44" height="44" src="r6.webp"><img alt="" width="44" height="44" src="r6.webp"><img alt="" width="44" height="44" src="r6.webp"><img alt="" width="44" height="44" src="r6.webp"></div>
-    <h3>Rastros e partículas</h3>
-    <p>Combine sete figuras de movimento com anéis ou faíscas ao clicar.</p>
-  </article>
-  <article>
-    <div class="art ripple" aria-hidden="true"><i></i><i></i><i></i><img alt="" width="54" height="54" src="p2.webp"></div>
-    <h3>Efeito gelatina</h3>
-    <p>A tela ondula ao redor do clique. Ajuste a intensidade, o raio e a duração.</p>
-  </article>
-  <article>
-    <div class="art lens" aria-hidden="true"><span>Aa</span></div>
-    <h3>Lupa de alta precisão</h3>
-    <p>Amplie de 1,1× a 6× em círculo, janela ou faixa com a opção Texto nítido.</p>
-  </article>
-</section>
-
-<section class="wrap block" id="demonstracao" aria-labelledby="demo-title">
-  <div class="dual">
-    <div>
-      <span class="label">Demonstração</span>
-      <h2 id="demo-title">Experimente os efeitos</h2>
-      <p>Escolha uma seta e um rastro. Mova o mouse ou deslize o dedo sobre a grade. <span class="motion">Clique para criar uma onda ou use Enter para reproduzir.</span><span class="still">Com movimento reduzido, a prévia exibe o rastro parado.</span></p>
-      <p class="fine">Prévia no navegador com figuras do Lume. A física e a deformação da tela são próprias do aplicativo.</p>
-    </div>
-    <div id="sandbox" hidden>
-      <div class="controls">
-        <label>Ponteiro<select id="pointer"><option value="1">Aurora</option><option value="2">Prisma</option><option value="3">Carbono</option><option value="4">Cometa</option><option value="5">Titânio</option><option value="6">Ônix</option><option value="7">Safira</option><option value="8">Cobre</option><option value="9">Órbita</option><option value="10">Polar</option><option value="11">Gatinho</option><option value="12">Pluma</option></select></label>
-        <label>Rastro<select id="trail"><option value="0" selected>Bolhas</option><option value="1">Corações</option><option value="2">Estrelas</option><option value="3">Flores</option><option value="4">Asas</option><option value="5">Cristais</option><option value="6">Patinhas</option></select></label>
-      </div>
-      <button id="stage" type="button" aria-label="Reproduzir a prévia do ponteiro e do rastro">
-        <canvas aria-hidden="true"></canvas>
-        <span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10a8 8 0 1 1 .5 6M4 4v6h6"/></svg><b class="motion">Reproduzir</b><b class="still">Redefinir</b></span>
-      </button>
-    </div>
-    <noscript>Ative o JavaScript para interagir com os efeitos. Os painéis do aplicativo estão disponíveis abaixo.</noscript>
-  </div>
-  <div class="gallery dual">
-    <div>
-      <span class="label">Personalização</span>
-      <h2>Conheça o painel</h2>
-      <p>Veja os controles do Lume no Windows. Escolha uma aba e clique na imagem para ampliar.</p>
-      <div class="panels" role="group" aria-label="Painéis do aplicativo">
-        <a href="painel1.webp" aria-current="true">Seta e efeitos <small>Seis cores e três densidades de rastro.</small></a>
-        <a href="painel2.webp">Gelatina <small>Perfis Suave, Natural, Elástica e Densa.</small></a>
-        <a href="painel0.webp">Lupa <small>Zoom contínuo ou temporário ao clicar.</small></a>
-      </div>
-    </div>
-    <a id="screen" href="painel1.webp" aria-label="Ampliar painel selecionado"><img loading="lazy" width="834" height="676" src="painel1.webp" alt="Painel Seta e efeitos do Lume com Gatinho e Patinhas"><span><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5m11 5V4h-5M4 15v5h5m11-5v5h-5"/></svg></span></a>
-    <dialog aria-label="Painel ampliado"><form method="dialog"><button class="btn" aria-label="Fechar"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M5 19 19 5"/></svg></button></form><img width="834" height="676" alt=""></dialog>
-  </div>
-</section>
-
-<section class="stripe" id="desempenho">
-  <div class="wrap">
-    <span class="label">Desempenho</span>
-    <h2>O Lume em números</h2>
-    <p>Aplicativo nativo em Rust para Windows x64. A interface usa Win32 e GDI, sem serviços em segundo plano.</p>
-    <dl class="stats">
-      <div><dt>CPU média</dt><dd>0,157<span>%</span></dd></div>
-      <div><dt>Memória residente média</dt><dd>21,36 <span>MiB</span></dd></div>
-      <div><dt>Memória privada média</dt><dd>4,10 <span>MiB</span></dd></div>
-      <div><dt>Executável 1.7.1</dt><dd>671 <span>KiB</span></dd></div>
-    </dl>
-    <p class="fine">Consumo medido no Lume 1.6.0 · 65 amostras em 60,9 s com a lupa contínua ativa e o painel Gelatina aberto. Os resultados variam com o uso e o equipamento.</p>
-    <details>
-      <summary>Como os dados foram medidos?</summary>
-      <p>Uma execução em 15/12/2026 no Windows 11 26H2, Ryzen 5 3400G, Radeon Vega 11, 24 GB de RAM e monitor de 144 Hz. O tempo de CPU foi dividido pela duração e pelos oito processadores lógicos. A memória residente corresponde ao conjunto de trabalho do processo.</p>
-      <p>Na mesma máquina, a versão 1.5.0 registrou 0,163% de CPU, 21,35 MiB residentes e 4,03 MiB privados em 60,1 s. A amostra é insuficiente para concluir que houve uma redução geral de consumo. O contador de GPU ficou indisponível.</p>
-    </details>
-  </div>
-</section>
-<section class="wrap block" id="downloads">
-  <span class="label">Downloads</span>
-  <h2>Baixe o Lume 1.7.1</h2>
-  <p>Requer Windows 11 x64 e um mouse ou touchpad. Antes de atualizar, use Sair na bandeja do Lume. O X mantém a versão anterior aberta.</p>
-  <div class="packages">
-    <article>
-      <h3><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 2h10l5 5v15H5zM15 2v6h5M9 3h2M9 7h2M9 11h2M9 15h2v3H9z"/></svg>Versão portátil</h3>
-      <p>Extraia o ZIP para uma pasta e abra <strong>Lume.exe</strong>. Para remover, saia do aplicativo e apague a pasta extraída.</p>
-      <a class="btn primary" href="https://github.com/JKsApps/lume-website/releases/download/v1.7.1/Lume-1.7.1-Portatil-Windows-x64.zip"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Baixar ZIP · 312 KiB</a>
-    </article>
-    <article>
-      <h3><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h18v13H3zM8 21h8m-4-4v4m-3-11 2 2 4-4"/></svg>Com instalador</h3>
-      <p>Execute o instalador e escolha se quer o atalho. Guarde o arquivo. Ao executá-lo novamente, escolha Sim para atualizar ou Não para desinstalar e confirme.</p>
-      <a class="btn primary" href="https://github.com/JKsApps/lume-website/releases/download/v1.7.1/Lume-1.7.1-Instalador-Windows-x64.exe"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>Baixar EXE · 1052 KiB</a>
-    </article>
-  </div>
-  <div class="actions">
-    <a class="btn" href="https://github.com/JKsApps/lume-website/releases"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l4 2"/></svg>Histórico no GitHub</a>
-    <a class="btn" href="https://github.com/JKsApps/lume-website/releases/download/v1.7.1/SHA256SUMS.txt"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 3.5 5v6q0 7 8.5 11 8.5-4 8.5-11V5ZM8 12l3 3 5-6"/></svg>Baixar SHA-256</a>
-  </div>
-  <details>
-    <summary>Como verificar a integridade antes de abrir?</summary>
-    <p>Os executáveis da versão 1.7.1 não possuem assinatura digital. Confira a origem do download. Na pasta do arquivo, abra o PowerShell e execute o comando correspondente.</p>
-    <code>Get-FileHash .\Lume-1.7.1-Portatil-Windows-x64.zip -Algorithm SHA256</code>
-    <code>Get-FileHash .\Lume-1.7.1-Instalador-Windows-x64.exe -Algorithm SHA256</code>
-    <p>Hashes SHA-256 da versão 1.7.1</p>
-    <code>66809866ea5dd76ad325ccc6c07da198834ce5f29302f288be1d41bacc225737  Lume-1.7.1-Instalador-Windows-x64.exe</code>
-    <code>223d0a3c07c44f6df438cad6e63a1f4e793ae1e45769ab8d2b75a673f08d4e43  Lume-1.7.1-Portatil-Windows-x64.zip</code>
-    <code>c8ffdade0ef1ef94ada72a0c71256889a03349705c569fbaf6341200b23a3d59  SHA256SUMS.txt</code>
-    <p>Compare todos os caracteres de <strong>Hash</strong> com a linha do mesmo arquivo em <strong>SHA256SUMS.txt</strong>. Se forem diferentes, descarte o arquivo. A conferência identifica alterações e depende de uma referência confiável.</p>
-  </details>
-</section>
-<div class="wrap info">
-  <section id="versoes">
-    <span class="label">Histórico</span>
-    <h2>Atualizações</h2>
-    <ol class="timeline">
-      <li><h3>1.7.1 <small>15 dez 2026</small></h3><p>A gelatina acompanha a &#225;rea sob o clique enquanto menus e janelas desaparecem, sem manter a imagem do in&#237;cio da anima&#231;&#227;o. O Lume renova apenas a regi&#227;o da deforma&#231;&#227;o e descarta capturas de cliques anteriores. A f&#237;sica, a dura&#231;&#227;o e os controles permanecem iguais. A captura da gelatina sem lupa termina com o efeito. Os modos Texto n&#237;tido e lupa nativa mant&#234;m suas pr&#243;prias formas de amplia&#231;&#227;o.</p></li>
-      <li><h3>1.7.0 <small>15 dez 2026</small></h3><p>Escolha portugu&#234;s do Brasil, ingl&#234;s, espanhol, chin&#234;s simplificado ou russo pelo globo. A mudan&#231;a &#233; imediata e mant&#233;m os efeitos ativos. A se&#231;&#227;o Sobre re&#250;ne o site, o hist&#243;rico e a consulta de vers&#245;es est&#225;veis. O download continua sob seu controle. A consulta autom&#225;tica &#233; opcional e vem desligada. Quando ativada, ocorre na abertura, no m&#225;ximo uma vez a cada 24 horas. As configura&#231;&#245;es anteriores continuam compat&#237;veis.</p></li>
-      <li><h3>1.6.1 <small>15 dez 2026</small></h3><p>Correções na restauração do cursor do Windows ao pausar ou sair e no acionamento de Apoiar o Lume. Se a abertura falhar, você pode copiar o endereço.</p></li>
-      <li><h3>1.6.0 <small>15 dez 2026</small></h3><p>Reuso de recursos gráficos, ajustes no temporizador e gravação mais segura das preferências. Apoiar o Lume abre a página oficial no navegador padrão.</p></li>
-      <li><h3>1.5.0</h3><p>Ponteiros Gatinho e Pluma, rastro de Patinhas e a cor rosa intenso.</p></li>
-      <li><h3>1.4.1</h3><p>Correções na gelatina ao clicar e ao usar a lupa.</p></li>
-      <li><h3>1.4.0</h3><p>Perfis para personalizar o efeito gelatina.</p></li>
-    </ol>
-  </section>
-  <section id="faq">
-    <span class="label">Dúvidas</span>
-    <h2>Perguntas frequentes</h2>
-    <details><summary>O Lume é gratuito?</summary><p>Sim. Todos os efeitos, opções e atualizações são gratuitos. O apoio é voluntário.</p></details>
-    <details><summary>Como volto ao ponteiro do Windows?</summary><p>Em Seta e efeitos, escolha Padrão Windows. Para pausar, pressione <kbd>Ctrl + Alt + P</kbd>. Para fechar o programa por completo, use Sair.</p></details>
-    <details><summary>Como ativo a lupa?</summary><p>Use <kbd>Ctrl + Alt + Z</kbd> ou abra a aba Lupa. Selecione o perfil Padrão, Leitura, Apresentação ou Precisão.</p></details>
-    <details><summary>Posso mudar as cores?</summary><p>Sim. Abra Seta e efeitos e escolha verde-água, azul, violeta, rosa claro, âmbar ou rosa intenso. O painel permite trocar a cor sem mudar o desenho.</p></details>
-    <details><summary>Onde ficam minhas configurações?</summary><p>O aplicativo salva as preferências em <code>%LOCALAPPDATA%\Lume\config.txt</code> e lê os formatos v1 a v7. Para atualizar, use Sair e execute o novo instalador ou extraia a nova versão portátil.</p></details>
-    <details><summary>O Lume precisa de internet?</summary><p>Todos os efeitos funcionam sem internet. Em Sobre, você pode consultar atualizações ou autorizar a consulta na abertura, desligada por padrão. A lupa e a gelatina processam a região do ponteiro em memória. Consulte a <a href="privacidade.html">política de privacidade</a>.</p></details>
-  </section>
+<section class="hero"><div class="wrap split">
+<div class="pitch">
+<div class="meta"><svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M0 0h9v9H0zM11 0h9v9h-9zM0 11h9v9H0zM11 11h9v9h-9z"/></svg> Windows 11 x64 <i></i> <a href="#versoes">v1.7.1 · Estável</a></div>
+<h1 id="slogan">Dê destaque<br><span>ao cursor.</span></h1>
+<p>O Lume personaliza o ponteiro do Windows com rastros, efeitos de clique e uma lupa de precisão. Gratuito e sem anúncios.</p>
+<div class="actions"><a href="#downloads" class="button primary"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Baixar grátis</a><a class="more" href="#recursos">Ver recursos<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></div>
 </div>
-<section class="wrap appeal">
-  <div><h2>Apoiar o Lume</h2><p>O Lume é gratuito. Se você gosta do aplicativo e deseja apoiar seu desenvolvimento, qualquer contribuição voluntária é bem-vinda.</p></div>
-  <a class="btn support" href="apoio.html"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8l8.8 8 8.8-8a5.5 5.5 0 0 0 0-7.8Z"/></svg>Apoiar o Lume</a>
+<div class="art" role="group" aria-label="Ponteiros">
+<img id="featured" src="h1.webp" alt="Ponteiro Aurora" width="448" height="448" fetchpriority="high">
+<div class="switch" hidden><button aria-pressed="true" title="Aurora" data-id="1"><img src="p1.webp" width="36" height="36" alt="Aurora"></button><button aria-pressed="false" title="Prisma" data-id="2"><img src="p2.webp" width="36" height="36" alt="Prisma"></button><button aria-pressed="false" title="Safira" data-id="7"><img src="p7.webp" width="36" height="36" alt="Safira"></button><button aria-pressed="false" title="Gatinho" data-id="11"><img src="p11.webp" width="36" height="36" alt="Gatinho"></button><button aria-pressed="false" title="Pluma" data-id="12"><img src="p12.webp" width="36" height="36" alt="Pluma"></button></div>
+</div>
+</div></section>
+<section class="wrap section overview" id="recursos">
+<div class="settings"><p class="label">Recursos</p><h2>Ajuste cada detalhe</h2>
+<div class="chapters">
+<div><h3><a href="painel0.webp"><span>01</span>Lupa<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></h3><p>Amplie de 1,1× a 6×. Use a faixa para ler uma linha ou o círculo do perfil Precisão para inspecionar um detalhe. Há quatro perfis, com ajustes de tamanho, opacidade e suavização.</p></div>
+<div><h3><a href="painel1.webp"><span>02</span>Seta e efeitos<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></h3><p>Escolha um dos 12 ponteiros ou mantenha a seta do Windows. Ajuste o tamanho para 24, 32, 40, 48, 64 ou 80 px. A cor de destaque também muda detalhes do desenho.</p></div>
+<div><h3><a href="painel2.webp"><span>03</span>Gelatina<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-6-6 6 6-6 6"/></svg></a></h3><p>Comece com o perfil Natural e clique na área de teste. Os quatro perfis permitem ajustar intensidade, raio, duração, elasticidade, frequência e propagação. Escolha quais botões disparam a onda.</p></div>
+</div>
+</div>
+<figure class="product">
+<a href="painel0.webp" id="screen"><img width="834" height="676" src="painel0.webp" loading="lazy" alt="Painel do Lume · Lupa · 1.6.0"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/></svg></a>
+<figcaption>Painéis do Lume 1.6.0 em português</figcaption>
+</figure>
 </section>
+<dialog><button aria-label="Fechar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 5 14 14M19 5 5 19"/></svg></button><img alt="" width="834" height="676"></dialog>
+<section id="demonstracao" class="band"><div class="wrap section">
+<p class="label">Demonstração</p><h2>Experimente os efeitos</h2>
+<div class="studio">
+<div class="controls"><div class="modes" hidden><button data-mode="trail" aria-pressed="true">Rastro</button><button data-mode="click" aria-pressed="false">Clique</button><button data-mode="jelly" aria-pressed="false">Gelatina</button><button data-mode="lens" aria-pressed="false">Lupa</button></div>
+<div class="options" hidden><label>Ponteiro<select id="pointer"><option value="1">Aurora</option><option value="2">Prisma</option><option value="3">Carbono</option><option value="4">Cometa</option><option value="5">Titânio</option><option value="6">Ônix</option><option value="7">Safira</option><option value="8">Cobre</option><option value="9">Órbita</option><option value="10">Polar</option><option value="11">Gatinho</option><option value="12">Pluma</option></select></label>
+<label>Rastro<select id="trail"><option value="0">Bolhas</option><option value="1">Corações</option><option value="2">Estrelas</option><option value="3">Flores</option><option value="4">Asas</option><option value="5">Cristais</option><option value="6">Patinhas</option></select></label></div>
+<div class="explain" aria-live="polite"><p>As partículas seguem o movimento. No Lume, escolha entre sete figuras, seis cores e três densidades.</p><p>Um anel marca o ponto do clique. No aplicativo, ligue o anel e as faíscas separadamente para os cliques esquerdo, direito e central.</p><p>Clique sobre as linhas para deformá-las. No Lume, a onda acompanha o conteúdo mesmo quando você fecha um menu.</p><p>Passe sobre as letras para ampliar. No aplicativo, alterne entre a lupa contínua e o zoom temporário ao clicar.</p></div>
+<small>Simulação no navegador. Usa os desenhos do Lume e uma física ilustrativa. Não acessa sua tela.</small>
+</div>
+<button hidden type="button" id="stage"><canvas aria-hidden="true"></canvas><span>Mova o ponteiro, toque ou pressione Enter</span></button>
+<details class="movie"><summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4v16l13-8z"/></svg>Vídeo ilustrativo do Lume 1.4 · Quatro perfis de gelatina</summary>
+<video controls preload="none" playsinline width="1080" height="752" data-poster="gelatina.webp" aria-label="Vídeo ilustrativo do Lume 1.4 · Quatro perfis de gelatina" src="gelatina-1.4.mp4"></video></details>
+</div>
+</div></section>
+<section class="wrap section spec" id="desempenho">
+<div><p class="label">Tecnologia</p><h2>Nativo do Windows</h2><p>Escrito em Rust, o Lume usa Win32 e GDI para desenhar a interface. A lupa e a gelatina processam a região do cursor em memória. Sem serviços adicionais ou telemetria.</p><p>Limite os efeitos a 30, 60, 90 ou 120 FPS. Em PCs modestos, comece com 30 FPS, uma lente menor e um rastro de baixa densidade.</p></div>
+<div class="sheet">
+<div><span>Rust · Win32 · GDI</span><b>Lume.exe · 671 KiB</b></div>
+<div>Pausar ou retomar os efeitos<kbd>Ctrl + Alt + P</kbd></div><div>Ligar ou desligar a lupa<kbd>Ctrl + Alt + Z</kbd></div>
+<details><summary>Gelatina · Ensaio da versão 1.7.1</summary>
+<p>Windows 11 26H2 · Ryzen 5 3400G · Radeon Vega 11 · 24 GB RAM · 144 Hz</p>
+<p>Janela de 256 × 256 px, 2 s por limite. Medianas de três pares alternados com a 1.7.0. A tabela mostra os envios aceitos pela janela e o tempo entre pedido e envio na candidata 1.7.1. FPS exibidos e latência física não foram medidos.</p>
+<table aria-label="Gelatina · Ensaio da versão 1.7.1"><thead><tr><th scope="col">FPS</th><th scope="col">Envios/s</th><th scope="col">Intervalo p95</th><th scope="col">p50</th></tr></thead><tbody><tr><th scope="row">30</th><td>29,98</td><td>35,69 ms</td><td>7,84 ms</td></tr>
+<tr><th scope="row">60</th><td>59,96</td><td>21,56 ms</td><td>8,13 ms</td></tr>
+<tr><th scope="row">90</th><td>89,95</td><td>14,56 ms</td><td>8,14 ms</td></tr>
+<tr><th scope="row">120</th><td>119,41</td><td>13,85 ms</td><td>7,05 ms</td></tr></tbody></table>
+<p>A 120 FPS, o intervalo p95 subiu de 9,33 para 13,85 ms. No processo de teste, a mediana da CPU média foi 1,36% em oito processadores lógicos. Medianas dos picos de RAM amostrados a cada 250 ms aproximadamente, 12,48 MiB residentes e 3,38 MiB privados. GPU sem contador por processo.</p></details>
+<details><summary>Ensaio histórico · Lume 1.6.0</summary>
+<p>Windows 11 26H2 · Ryzen 5 3400G · Radeon Vega 11 · 24 GB RAM · 144 Hz</p>
+<p>CPU 0,157% · RAM 21,36 MiB / 4,10 MiB</p><p>Uma execução com lupa contínua e painel Gelatina aberto. 65 amostras em 60,9 s. CPU média normalizada por 8 processadores lógicos. Memória média residente e privada. Sem dados de GPU, FPS ou latência. Não representa a versão atual.</p></details>
+</div>
+</section>
+<section id="downloads" class="band"><div class="wrap section">
+<div class="meta"><svg width="17" height="17" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true"><path d="M0 0h9v9H0zM11 0h9v9h-9zM0 11h9v9H0zM11 11h9v9h-9z"/></svg> Windows 11 x64 <i></i> Estável · 15 dez 2026</div>
+<h2>Baixe o Lume 1.7.1</h2><p>Requer Windows 11 x64 e mouse ou touchpad. Para atualizar, use Sair na bandeja antes de abrir a nova versão.</p>
+<div class="packages"><article><h3>Instalador</h3><p>Execute o EXE para instalar no seu perfil. O atalho na área de trabalho é opcional. Guarde o instalador para remover o Lume depois.</p><a class="button" href="https://github.com/JKsApps/lume-website/releases/download/v1.7.1/Lume-1.7.1-Instalador-Windows-x64.exe"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Baixar .EXE</a><small>1.077.248 B</small></article><article><h3>Portátil</h3><p>Extraia o ZIP e abra Lume.exe sem instalar. Para remover, saia do Lume e exclua a pasta extraída. As preferências ficam no perfil do Windows.</p><a class="button" href="https://github.com/JKsApps/lume-website/releases/download/v1.7.1/Lume-1.7.1-Portatil-Windows-x64.zip"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>Baixar .ZIP</a><small>318.983 B</small></article></div>
+<details class="hash"><summary><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM8 11l3 3 5-5"/></svg>Conferir arquivos e hashes SHA-256</summary><p>Na pasta do download, execute o comando correspondente no PowerShell. Compare os 64 caracteres. A soma ajuda a detectar alterações, mas não comprova autoria. Se houver divergência ou um aviso do Windows que você não reconhece, interrompa e confira a origem. Mantenha as proteções ativas.</p><code>Get-FileHash .\Lume-1.7.1-Instalador-Windows-x64.exe -Algorithm SHA256</code><code>66809866ea5dd76ad325ccc6c07da198834ce5f29302f288be1d41bacc225737  Lume-1.7.1-Instalador-Windows-x64.exe</code><code>Get-FileHash .\Lume-1.7.1-Portatil-Windows-x64.zip -Algorithm SHA256</code><code>223d0a3c07c44f6df438cad6e63a1f4e793ae1e45769ab8d2b75a673f08d4e43  Lume-1.7.1-Portatil-Windows-x64.zip</code><a href="https://github.com/JKsApps/lume-website/releases/download/v1.7.1/SHA256SUMS.txt"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg> SHA256SUMS.txt · 208 B</a><code>c8ffdade0ef1ef94ada72a0c71256889a03349705c569fbaf6341200b23a3d59  SHA256SUMS.txt</code></details>
+<div class="links"><a href="#versoes">Versões anteriores<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a><a href="https://github.com/JKsApps/lume-website/releases">GitHub Releases <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div>
+</div></section>
+<section id="versoes" class="wrap section textgrid">
+<div><p class="label">Lume</p><h2>Histórico de versões</h2></div>
+<div class="timeline"><details data-version="1.7.1" data-date="2026-12-15" open><summary>v1.7.1<b>Estável</b><small>15 dez 2026</small></summary><p>A gelatina acompanha a área sob o clique enquanto menus e janelas desaparecem, sem manter a imagem do início da animação. O Lume renova apenas a região da deformação e descarta capturas de cliques anteriores. A física, a duração e os controles permanecem iguais. A captura da gelatina sem lupa termina com o efeito. Os modos Texto nítido e lupa nativa mantêm suas próprias formas de ampliação.</p><a href="https://github.com/JKsApps/lume-website/releases/tag/v1.7.1">GitHub · v1.7.1 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></details>
+<details data-version="1.7.0" data-date="2026-12-15"><summary>v1.7.0<small>15 dez 2026</small></summary><p>Cinco idiomas com troca imediata. A seção Sobre reúne site, histórico e busca de versões estáveis. A consulta automática é opcional, com intervalo mínimo de 24 horas. Configurações anteriores continuam compatíveis.</p><a href="https://github.com/JKsApps/lume-website/releases/tag/v1.7.0">GitHub · v1.7.0 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></details>
+<details data-version="1.6.1" data-date="2026-12-15"><summary>v1.6.1<small>15 dez 2026</small></summary><p>Correções na restauração da seta ao pausar ou sair e na abertura da página de apoio. Se ela não abrir, você pode copiar o endereço.</p><a href="https://github.com/JKsApps/lume-website/releases/tag/v1.6.1">GitHub · v1.6.1 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></details>
+<details data-version="1.6.0" data-date="2026-12-15"><summary>v1.6.0<small>15 dez 2026</small></summary><p>Reuso de recursos gráficos, ajustes no temporizador e gravação mais segura das preferências. Apoiar o Lume abre o navegador padrão.</p><a href="https://github.com/JKsApps/lume-website/releases/tag/v1.6.0">GitHub · v1.6.0 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a></details>
+<details data-version="1.5.0" data-date=""><summary>v1.5.0<small></small></summary><p>Ponteiros Gatinho e Pluma, rastro de Patinhas e rosa intenso.</p></details>
+<details data-version="1.4.1" data-date=""><summary>v1.4.1<small></small></summary><p>Correções na gelatina com clique e lupa.</p></details>
+<details data-version="1.4.0" data-date=""><summary>v1.4.0<small></small></summary><p>Perfis para personalizar a gelatina.</p></details></div></section>
+<section id="faq" class="wrap section textgrid">
+<div><p class="label">Ajuda</p><h2>Perguntas frequentes</h2></div>
+<div class="answers"><details><summary>Como restauro a seta do Windows?</summary><p>Em Seta e efeitos, escolha Padrão Windows. Ctrl + Alt + P pausa tudo e restaura a seta. O X apenas oculta o painel. Para encerrar, escolha Sair na bandeja.</p></details>
+<details><summary>A gelatina funciona no teste, mas não ao clicar. Por quê?</summary><p>A área de teste funciona mesmo com a chave desligada. Ative Gelatina e marque o botão desejado. Teste sobre uma palavra, pois em uma cor sólida a onda pode passar despercebida.</p></details>
+<details><summary>Como uso a lupa em uma gravação?</summary><p>Ctrl + Alt + Z liga a lupa contínua e retoma efeitos pausados. Se a lente não aparecer na gravação, desligue Texto nítido e teste a lupa nativa antes de gravar.</p></details>
+<details><summary>Como troco o idioma do aplicativo?</summary><p>Clique no globo do painel. A troca é imediata, sem interromper os efeitos. Português (Brasil) · English · Español · 简体中文 · Русский</p></details>
+<details><summary>Como verifico se há atualizações?</summary><p>Abra Sobre e escolha Verificar atualizações. A consulta automática é opcional e vem desligada. Se ativada, acontece na abertura, no máximo uma vez a cada 24 horas. Você decide quando baixar e instalar.</p></details></div>
+</section>
+
 </main>
-<footer>
-  <div class="wrap"><a class="brand" href="#inicio" aria-label="Lume, página inicial"><img width="42" height="42" src="lume.png" alt="">Lume</a>
-    <nav aria-label="Rodapé">
-      <a href="#downloads">Downloads</a>
-      <a href="#versoes">Versões</a>
-      <a href="privacidade.html">Privacidade</a>
-      <a href="apoio.html">Apoio</a>
-    </nav>
-    <span>© 2026 JKsApps</span>
-  </div>
-</footer>
+<footer><div class="wrap foot">
+<a href="#inicio" class="brand"><img src="lume.png" width="32" height="32" alt="">Lume</a>
+<a href="#versoes">Histórico de versões</a><a href="#faq">Ajuda</a><a href="apoio-pt-br.html">Apoie o Lume</a><a href="privacidade-pt-br.html">Privacidade</a><a href="https://github.com/JKsApps/lume-website">GitHub <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13"/></svg></a>
+</div></footer>
 </body>
 </html>

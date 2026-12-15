@@ -1,190 +1,243 @@
 'use strict';
-
-const find = selector => document.querySelector(selector);
-const menu = find('#menu');
-function toggleMenu(open) {
+const $ = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const menu = $('#menu'), nav = $('#nav'), languages = $('.languages');
+const compact = matchMedia('(max-width:970px)');
+function setMenu(open = false) {
+  menu.hidden = !compact.matches;
+  nav.classList.toggle('collapsed', compact.matches && !open);
+  nav.classList.toggle('open', open);
   menu.setAttribute('aria-expanded', String(open));
 }
-menu.hidden = false;
-menu.onclick = () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true');
-find('#nav').onclick = () => toggleMenu(false);
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-    toggleMenu(false);
-    menu.focus();
-  }
+setMenu();
+compact.addEventListener('change', () => setMenu());
+menu.onclick = () => {
+  setMenu(!nav.classList.contains('open'));
+  if (nav.classList.contains('open')) nav.querySelector('a').focus();
+};
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) setMenu();
+  if (!languages.contains(event.target)) languages.open = false;
 });
-
-
-function gallery() {
-  const dock = find('.dock');
-  dock.hidden = false;
-  for (const button of dock.children) {
-    button.onclick = () => {
-      dock.querySelector('[aria-pressed=true]').setAttribute('aria-pressed', 'false');
-      button.setAttribute('aria-pressed', 'true');
-      const pointer = find('#featured');
-      pointer.src = 'h' + button.dataset.id + '.webp';
-      pointer.alt = 'Ponteiro ' + button.getAttribute('aria-label');
-    };
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  if (languages.open) { languages.open = false; $('.languages summary').focus(); }
+  if (nav.classList.contains('open')) { setMenu(); menu.focus(); }
+});
+for (const link of all('.languages a')) {
+  link.hash = location.hash;
+  link.onclick = () => {
+    link.hash = location.hash;
+    try { localStorage.setItem('lume.lang', link.hreflang.toLowerCase()); } catch {}
+  };
+}
+if ($('#stage')) {
+  const art = $('#featured');
+  $('.switch').hidden = false;
+  const caption = document.createElement('output');
+  $('.switch').prepend(caption);
+  const choices = all('.switch button');
+  function label(button) {
+    const count = document.createElement('small');
+    count.textContent = '0' + (choices.indexOf(button)+1) + ' / 0' + choices.length;
+    caption.replaceChildren(count,button.title);
   }
-  const screen = find('#screen');
-  const preview = screen.querySelector('img');
-  const dialog = find('dialog');
-  for (const link of document.querySelectorAll('.panels a')) {
-    link.onclick = event => {
-      if (event.ctrlKey || event.metaKey || event.shiftKey) return;
-      event.preventDefault();
-      find('.panels [aria-current]').removeAttribute('aria-current');
-      link.setAttribute('aria-current', 'true');
-      preview.src = screen.href = link.href;
-      preview.alt = 'Painel ' + link.firstChild.textContent.trim() + ' do Lume';
-    };
+  label(choices[0]);
+  for (const button of choices) button.onclick = () => {
+    label(button);
+    for (const item of all('.switch button')) item.setAttribute('aria-pressed', item === button);
+    art.alt = button.title;
+    art.src = 'h' + button.dataset.id + '.webp';
+    art.classList.add('change');
+    art.onanimationend = () => art.classList.remove('change');
+    $('#pointer').value = button.dataset.id;
+    $('#pointer').dispatchEvent(new Event('change'));
+  };
+
+  const screen = $('#screen'), panel = $('#screen img'), dialog = $('dialog');
+  function selectPanel(next) {
+    for (const link of all('.chapters a')) {
+      if (link === next) link.setAttribute('aria-current', 'true');
+      else link.removeAttribute('aria-current');
+      link.closest('div').querySelector('p').hidden = link !== next;
+    }
+    screen.href = panel.src = next.href;
+    panel.alt = next.childNodes[1].textContent + ' · Lume 1.6.0';
   }
-  if (dialog.showModal) screen.onclick = event => {
+  for (const link of all('.chapters a')) link.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
     event.preventDefault();
-    const image = dialog.querySelector('img');
-    image.src = preview.src;
-    image.alt = preview.alt;
+    selectPanel(link);
+  };
+  selectPanel($('.chapters a'));
+  if (dialog.showModal) screen.onclick = event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+    event.preventDefault();
+    $('dialog img').src = panel.src;
+    $('dialog img').alt = panel.alt;
     dialog.showModal();
   };
+  dialog.querySelector("button").onclick = () => dialog.close();
+  dialog.onclick = event => { if (event.target === dialog) dialog.close(); };
+  const video = $('video');
+  $('.movie').ontoggle = () => { if (!$('.movie').open) video.pause(); else if (!video.poster) video.poster = video.dataset.poster; };
+  if (window.IntersectionObserver) new IntersectionObserver(([entry]) => {
+    if (!entry.isIntersecting) video.pause();
+  }).observe(video);
+  demo();
 }
 
 function demo() {
-  const box = find('#sandbox');
-  const stage = find('#stage');
-  const canvas = stage.querySelector('canvas');
-  const ctx = canvas.getContext('2d');
+  const stage = $('#stage'), canvas = $('canvas'), ctx = canvas.getContext('2d');
   if (!ctx) return;
-  box.hidden = false;
-  const pointer = find('#pointer');
-  const trail = find('#trail');
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const arrow = new Image();
-  const stamp = new Image();
-  let width, height, start, wave, frame, active = false;
-  let x = 0, y = 0;
-  const dots = [];
-
+  const reduced = matchMedia('(prefers-reduced-motion:reduce)');
+  const backdrop = document.createElement('canvas'), bg = backdrop.getContext('2d');
+  const pointer = new Image(), trail = new Image();
+  let mode = 'trail', w, h, dpr, x, y, visible = false, frame = 0, start = 0;
+  let particles = [], preview = true;
+  const tau = Math.PI * 2;
+  const arc = (c, a, b, radius) => { c.beginPath(); c.arc(a,b,radius,0,tau); };
+  stage.hidden = $('.modes').hidden = $('.options').hidden = false;
+  function paintBackground() {
+    bg.setTransform(dpr,0,0,dpr,0,0);
+    const light = bg.createRadialGradient(w*.5,h*.45,0,w*.5,h*.45,w*.64);
+    light.addColorStop(0,'#1b2c45');
+    light.addColorStop(1,'#090e1a');
+    bg.fillStyle = light;
+    bg.fillRect(0,0,w,h);
+    bg.fillStyle = '#485b7a';
+    for (let i=10;i<w;i+=22) for (let j=10;j<h;j+=22) bg.fillRect(i,j,1,1);
+    if (mode !== 'lens') return;
+    bg.textAlign = 'center';
+    bg.fillStyle = '#fafafa';
+    bg.font = '600 ' + Math.round(w*.125) + 'px Segoe UI, sans-serif';
+    bg.fillText('Lume',w*.5,h*.52);
+    bg.fillStyle = '#83f0de';
+    for (let i=-30;i<=30;i++) bg.fillRect(w*.5+i*8,h*.6,1,i%5 ? 5 : 13);
+  }
+  function reset() {
+    stop();
+    w = canvas.clientWidth; h = canvas.clientHeight;
+    if (!w || !h || !visible) return;
+    dpr = Math.min(devicePixelRatio || 1,2);
+    canvas.width = backdrop.width = Math.round(w*dpr);
+    canvas.height = backdrop.height = Math.round(h*dpr);
+    ctx.setTransform(dpr,0,0,dpr,0,0);
+    x = w*.55; y = h*.45; preview = true;
+    paintBackground(); request();
+  }
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = start = 0; particles = [];
+  }
   function request() {
-    if (!frame && active) frame = requestAnimationFrame(paint);
+    if (!frame && visible && !document.hidden && w) frame = requestAnimationFrame(draw);
   }
-
-  function moveTo(a, b, time) {
-    if (!reduced.matches && (Math.abs(x - a) + Math.abs(y - b) > 10)) {
-      if (dots.length >= 32) dots.shift();
-      dots.push({x, y, time});
-    }
-    x = a;
-    y = b;
-  }
-
-  function path(t) {
-    return [width * (.12 + t * .66), height * (.48 + Math.sin(t * 5.6) * .19)];
-  }
-
-  function staticView() {
-    start = wave = null;
-    dots.length = 0;
-    for (let i = 0; i < 9; i++) {
-      const [a, b] = path(i / 9);
-      dots.push({x:a, y:b, opacity:(i + 1) / 10});
-    }
-    [x, y] = path(1);
-    request();
-  }
-
-  function paint(now) {
+  const ready = img => img.complete && img.naturalWidth;
+  function draw(now) {
     frame = 0;
-    if (!active || !arrow.naturalWidth || !stamp.naturalWidth) return;
-    if (start != null) {
-      const t = Math.max(0, Math.min(1, (now - start) / 1000));
-      moveTo(...path(t), now);
-      if (t >= 1) {
-        start = null;
-        wave = {x, y, time:now};
-      }
-    }
-    ctx.clearRect(0, 0, width, height);
-    while (dots.length && now - dots[0].time > 600) dots.shift();
-    for (const dot of dots) {
-      const alpha = dot.opacity ?? 1 - (now - dot.time) / 600;
-      const size = 10 + 24 * alpha;
-      ctx.globalAlpha = Math.min(alpha, 1);
-      ctx.drawImage(stamp, dot.x - size / 2, dot.y - size / 2, size, size);
-    }
-    if (wave) {
-      const t = Math.max(0, (now - wave.time) / 640);
-      if (t >= 1) wave = null;
-      else {
-        ctx.strokeStyle = '#86f8ed';
-        ctx.lineWidth = 2;
-        ctx.globalAlpha = 1 - t;
-        for (const radius of [40, 80, 120]) {
-          ctx.beginPath();
-          ctx.arc(wave.x, wave.y, radius * (1 - (1 - t) ** 3), 0, Math.PI * 2);
-          ctx.stroke();
+    ctx.drawImage(backdrop,0,0,w,h);
+    const time = start ? (now-start)/900 : 1;
+    const t = reduced.matches || preview ? .22 : Math.max(0,Math.min(1,time));
+    const staticPose = preview || reduced.matches;
+    if (mode === 'trail' && ready(trail)) {
+      if (staticPose) {
+        for (let i=1;i<10;i++) {
+          const u=i/10, size=28-14*u;
+          ctx.globalAlpha=1-u;
+          ctx.drawImage(trail,x-u*w*.48-size/2,y+Math.sin(u*6)*h*.16-size/2,size,size);
+        }
+      } else {
+        particles=particles.filter(p=>now-p.born<650);
+        for (const p of particles) {
+          const age=(now-p.born)/650;
+          ctx.globalAlpha=1-age;
+          ctx.drawImage(trail,p.x-14,p.y-14-age*18,28,28);
         }
       }
+      ctx.globalAlpha=1;
     }
-    ctx.globalAlpha = 1;
-    ctx.drawImage(arrow, x - 4, y - 4, 54, 54);
-    if (start != null || wave || dots[0]?.time != null) request();
-  }
-
-  function select() {
-    arrow.src = 'p' + pointer.value + '.webp';
-    stamp.src = 'r' + trail.value + '.webp';
-    staticView();
-  }
-  arrow.onload = stamp.onload = request;
-  pointer.onchange = trail.onchange = select;
-  function motionPreference() {
-    stage.setAttribute('aria-label', (reduced.matches ? 'Redefinir' : 'Reproduzir') + ' a prévia do ponteiro e do rastro');
-    staticView();
-  }
-  reduced.onchange = motionPreference;
-  motionPreference();
-  new ResizeObserver(() => {
-    const ratio = Math.min(window.devicePixelRatio || 1, 2);
-    width = stage.clientWidth;
-    height = stage.clientHeight;
-    canvas.width = Math.round(width * ratio);
-    canvas.height = Math.round(height * ratio);
-    ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-    staticView();
-  }).observe(stage);
-  new IntersectionObserver(([entry]) => {
-    active = entry.isIntersecting;
-    if (active) select();
-    else staticView();
-  }).observe(stage);
-  stage.onpointermove = event => {
-    if (start != null) return;
-    if (!reduced.matches && dots[0]?.opacity) dots.length = 0;
-    const bounds = stage.getBoundingClientRect();
-    moveTo(event.clientX - bounds.left, event.clientY - bounds.top, performance.now());
-    request();
-  };
-  stage.onclick = event => {
-    dots.length = 0;
-    const bounds = stage.getBoundingClientRect();
-    if (reduced.matches) return staticView();
-    if (!event.detail || event.clientY - bounds.top > height - 48) {
-      start = performance.now();
-      [x, y] = path(0);
-      wave = null;
-    } else {
-      start = null;
-      x = event.clientX - bounds.left;
-      y = event.clientY - bounds.top;
-      wave = {x, y, time:performance.now()};
+    if (mode === 'click' && t<1) {
+      ctx.globalAlpha=1-t;
+      ctx.lineWidth=2.4; ctx.strokeStyle='#68efd7';
+      arc(ctx,x,y,12+96*Math.sqrt(t)); ctx.stroke();
+      for (let i=0;i<16;i++) {
+        const a=i*tau/16, r=32+Math.sqrt(t)*(i%2 ? 75 : 135);
+        ctx.strokeStyle=i%2 ? '#70eed8' : '#c2a6ff';
+        ctx.beginPath(); ctx.moveTo(x+Math.cos(a)*r,y+Math.sin(a)*r);
+        ctx.lineTo(x+Math.cos(a)*(r+12),y+Math.sin(a)*(r+12)); ctx.stroke();
+      }
+      ctx.globalAlpha=1;
     }
+    if (mode === 'jelly') {
+      const gradient=ctx.createLinearGradient(0,0,w,0);
+      gradient.addColorStop(0,'#528afa');gradient.addColorStop(.5,'#6cffe0');gradient.addColorStop(1,'#ae8bfa');
+      ctx.strokeStyle=gradient; ctx.lineWidth=1.4;
+      for (let j=h*.18;j<h*.76;j+=9) {
+        ctx.beginPath();
+        for (let i=0;i<=w+3;i+=4) {
+          const line=j+Math.sin(i*.014+j*.016)*16;
+          const dx=i-x,dy=line-y,dist=Math.sqrt(dx*dx+dy*dy);
+          const warp=dist<145 && t<1 ? Math.cos(t*16-dist*.043)*(1-t)**2*(1-dist/145)**2 : 0;
+          ctx.lineTo(i+dx*warp,line+dy*warp+warp*36);
+        }
+        ctx.stroke();
+      }
+    }
+    if (mode === 'lens') {
+      ctx.save();
+      arc(ctx,x,y,Math.min(w*.21,84)); ctx.clip();
+      ctx.drawImage(backdrop,-x,-y,w*2,h*2);
+      ctx.strokeStyle='#93fae4';ctx.lineWidth=4;ctx.stroke();ctx.restore();
+    }
+    if (ready(pointer)) ctx.drawImage(pointer,x-4,y-4,52,52);
+    if (!staticPose && (particles.length || (start && t<1))) request();
+    else start=0;
+  }
+  function interact(event, press) {
+    if (!visible || (!press && (mode==='click' || mode==='jelly'))) return;
+    const box=canvas.getBoundingClientRect();
+    const nx=event ? event.clientX-box.left : w*.5, ny=event ? event.clientY-box.top : h*.45;
+    const now=performance.now();
+    if (mode==='trail' && !reduced.matches) {
+      if (press) {
+        for(let i=0;i<10;i++) particles.push({x:nx-i*18,y:ny+Math.sin(i*.6)*22,born:now-i*35});
+      } else if (Math.hypot(nx-x,ny-y)>5) particles.push({x:nx,y:ny,born:now});
+      if (particles.length>40) particles.splice(0,particles.length-40);
+    }
+    x=nx;y=ny;preview=false;
+    if (press && (mode==='click' || mode==='jelly')) start=now;
     request();
+  }
+  stage.onpointermove = e => interact(e,false);
+  stage.onpointerdown = e => { if (e.button===0) interact(e,true); };
+  stage.onclick = e => { if (!e.detail) interact(null,true); };
+  for(const select of all('.options select')) select.onchange=()=>{
+    const image=select.id==='pointer' ? pointer : trail;
+    image.onload = request;
+    image.src=(select.id==='pointer'?'p':'r')+select.value+'.webp';
+    reset();
   };
-}
-
-if (find('#featured')) {
-  gallery();
-  demo();
+  for(const select of all('.options select')) select.onchange();
+  all('.modes button').forEach((button,i) => {
+    button.onclick=()=>{
+      mode=button.dataset.mode;
+      all('.modes button').forEach(el=>el.setAttribute('aria-pressed',el===button));
+      all('.explain p').forEach((el,j)=>el.hidden=i!==j);
+      $('#trail').parentElement.hidden=mode!=='trail';
+      reset();
+    };
+  });
+  $('.modes button').click();
+  reduced.addEventListener('change',reset);
+  document.addEventListener('visibilitychange',()=>{
+    if(document.hidden){stop();$('video').pause();} else reset();
+  });
+  if(window.ResizeObserver) new ResizeObserver(reset).observe(stage);
+  else window.addEventListener('resize',reset);
+  if(window.IntersectionObserver) new IntersectionObserver(([entry])=>{
+    visible=entry.isIntersecting;
+    if(visible) reset(); else stop();
+  }).observe(stage);
+  else {visible=true;reset();}
 }

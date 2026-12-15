@@ -16,15 +16,13 @@ Confira o commit implantado no Pages, o HTML, o JSON, a página de apoio e os tr
 
 Em caso de falha, retome o lançamento autorizado pelo mantenedor. Para desfazer um problema no site, peça autorização e reverta somente o commit de publicação com git revert. Confirme a nova implantação. Não mova tags, substitua anexos ou modifique os meios de apoio durante um lançamento.
 
-## 7. Apoio voluntário
+## Revisões editoriais
 
-Mantenha `apoio.html` no endereço permanente, mesmo sem meios de contribuição. Confirme em uma janela privada que o endereço público exato abre a página correta por HTTPS, sem login, erro, redirecionamento inesperado ou recursos quebrados. Confira o teclado e o celular.
+O site tem três endereços de entrada e 15 páginas com idioma explícito. O gerador do mantenedor cria o HTML final antes da publicação. Os lançamentos atualizam as seis páginas iniciais, os dois documentos JSON e o histórico Markdown. Os textos traduzidos e as medições exigem revisão editorial. Preserve os identificadores das seções, a política de segurança e os nomes dos arquivos.
 
-Somente após essa confirmação, o responsável poderá configurar o endereço da página de apoio na constante do aplicativo, em uma atualização separada do projeto privado. O site não modifica o programa.
+## Apoio voluntário
 
-### Atualização da página de apoio
-
-Para atualizar a edição com os dois cartões desabilitados, adicione **pix-qrcode.png** e substitua **apoio.html**, **apoio.js**, **styles.css** e **privacidade.html**. Sincronize os quatro documentos Markdown. Preserve os links de download já configurados. Se partir da edição com botão genérico, atualize também **script.js**, mantendo os valores confirmados de download.
+O aplicativo usa o endereço permanente apoio.html. Teste também as cinco páginas localizadas antes de aprovar uma revisão. Os controles de cópia usam mensagens do idioma da página. Alterações na configuração de pagamento exigem autorização independente.
 
 O objeto **contribuicoes** em **apoio.js** contém a configuração pública. O Pix está autorizado com a imagem original e o conteúdo completo extraído dela. A chave vem desse mesmo código. O PayPal permanece com autorização falsa e URL nula.
 

@@ -1,5 +1,12 @@
 # Histórico do site do Lume
 
+## Revisão do site · 15 de dezembro de 2026
+
+- Navegação em cinco idiomas, URLs diretas, histórico localizado, ajuda, privacidade e apoio voluntário.
+- Galeria de painéis identificados, vídeo histórico sob demanda e simulações de rastros, cliques, deformação e ampliação.
+- Central de downloads com tamanhos exatos, hashes e instruções. Preservados o canal de atualização e os arquivos da versão publicada.
+- Sitemap, dados estruturados, cartão de compartilhamento e verificações de teclado, movimento reduzido e dispositivos móveis.
+
 ## Lume 1.7.1 · 15 dez 2026
 
 - A gelatina acompanha a área sob o clique enquanto menus e janelas desaparecem, sem manter a imagem do início da animação.

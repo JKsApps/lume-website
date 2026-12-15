@@ -34,10 +34,10 @@ function prepararPix({ autorizado, imagem, copiaECola }) {
     campoChave.value = chave[1];
     document.getElementById('pix-details').hidden = false;
     document.getElementById('pix-state').hidden = true;
-    document.getElementById('pix-info').textContent =
-      'Escaneie o QR Code ou copie o código para o aplicativo do seu banco. Confira o destinatário antes de confirmar.';
-    ativarCopia('pix-key-copy', campoChave, 'Chave Pix copiada.');
-    ativarCopia('pix-copy', codigo, 'Código Pix copiado.');
+    const info = document.getElementById('pix-info');
+    info.textContent = info.dataset.ready;
+    ativarCopia('pix-key-copy', campoChave, retorno.dataset.ok);
+    ativarCopia('pix-copy', codigo, retorno.dataset.ok);
   };
   qr.src = imagem;
 
@@ -53,7 +53,7 @@ function prepararPix({ autorizado, imagem, copiaECola }) {
         if (campo === codigo) document.getElementById('pix-manual').open = true;
         campo.focus();
         campo.select();
-        retorno.textContent = 'Cópia automática indisponível. Use a opção Copiar do dispositivo ou pressione Ctrl+C.';
+        retorno.textContent = retorno.dataset.error;
       }
     };
   }
