@@ -1,5 +1,11 @@
 # Histórico do site do Lume
 
+## Interação na demonstração · 15 de dezembro de 2026
+
+- A ponta de cada uma das 12 setas acompanha o movimento também durante arrastos. Clique e Gelatina mantêm o efeito no ponto de ativação.
+- A prévia começa sem trajetória artificial. O rastro acompanha movimentos lentos, expira em 650 ms e é limpo ao pressionar o botão.
+- As páginas iniciais usam uma URL vinculada ao conteúdo do JavaScript para evitar a reutilização de versões antigas.
+
 ## Correção da demonstração de rastro · 15 de dezembro de 2026
 
 - Partículas do rastro geradas somente por movimento real. Cliques parados e teclado não criam trajetórias artificiais.
