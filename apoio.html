@@ -21,6 +21,7 @@
   <link rel="icon" href="assets/lume.png">
   <link rel="stylesheet" href="styles.css">
   <script defer src="script.js"></script>
+  <script defer src="apoio.js"></script>
 </head>
 <body id="inicio">
 <a class="skip btn" href="#conteudo">Ir ao conteúdo</a>
@@ -37,21 +38,62 @@
     <a class="btn support" href="apoio.html" aria-current="page"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8l8.8 8 8.8-8a5.5 5.5 0 0 0 0-7.8Z"/></svg>Apoiar o Lume</a>
   </div>
 </header>
-<main id="conteudo">
-<article class="reading">
-  <span class="label">Apoio voluntário</span>
-  <h1>Apoiar o Lume</h1>
-  <p>O Lume é gratuito. Se você gosta do aplicativo e deseja apoiar seu desenvolvimento, qualquer contribuição voluntária é bem-vinda.</p>
-  <div class="donate">
-    <a class="btn support" role="link" data-link="support" aria-disabled="true"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8l8.8 8 8.8-8a5.5 5.5 0 0 0 0-7.8Z"/></svg>Contribuir</a>
-    <p class="fine notice">Ainda não há um canal oficial de contribuição. O botão ficará indisponível até a confirmação do endereço.</p>
+<main id="conteudo" class="giving">
+  <div class="wrap">
+    <div class="giving-intro">
+      <span class="label">Apoio voluntário</span>
+      <h1>Apoiar o <span>Lume</span></h1>
+      <p>O Lume é gratuito. Se você gosta do aplicativo e deseja apoiar seu desenvolvimento, qualquer contribuição voluntária é bem-vinda.</p>
+    </div>
+    <div class="methods">
+      <section class="method pix" aria-labelledby="pix-title">
+        <div class="method-head">
+          <h2 id="pix-title">
+            <svg width="52" height="52" viewBox="0 0 48 48" aria-hidden="true" fill="currentColor">
+              <path d="M11 12 19 4Q24-1 29 4L37 12H34Q31 12 29 14L24 19 19 14Q17 12 14 12Z"/>
+              <path d="M11 36 19 44Q24 49 29 44L37 36H34Q31 36 29 34L24 29 19 34Q17 36 14 36Z"/>
+              <path d="M8 15H14Q16 15 17 16L22 21Q24 23 26 21L31 16Q32 15 34 15H40L44 19Q49 24 44 29L40 33H34Q32 33 31 32L26 27Q24 25 22 27L17 32Q16 33 14 33H8L4 29Q-1 24 4 19Z"/>
+            </svg>Pix
+          </h2>
+          <span class="availability" id="pix-state"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Indisponível</span>
+        </div>
+        <p id="pix-info">O QR Code e o código Pix Copia e Cola estarão disponíveis após a confirmação dos dados oficiais.</p>
+        <div id="pix-details" hidden>
+          <img id="pix-qr" width="208" height="208" alt="QR Code Pix para apoiar o Lume. O mesmo código está disponível em texto abaixo.">
+          <label for="pix-code">Pix Copia e Cola</label>
+          <textarea id="pix-code" rows="3" readonly spellcheck="false" autocomplete="off"></textarea>
+        </div>
+        <button type="button" id="pix-copy" class="btn" disabled aria-disabled="true" aria-describedby="pix-info">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M16 5a2 2 0 0 0-2-2H6a3 3 0 0 0-3 3v8q0 2 2 2"/></svg>
+          Copiar código Pix
+        </button>
+        <p class="fine" role="status" id="pix-feedback"></p>
+      </section>
+      <section class="method paypal" aria-labelledby="paypal-title">
+        <div class="method-head">
+          <h2 id="paypal-title">
+            <svg width="52" height="52" viewBox="0 0 48 48" aria-hidden="true">
+              <path fill="#67caff" d="M17 14h16c10 0 13 6 11 13-2 8-7 11-16 11h-3l-1.1 7q-.2 1.5-2 1.5h-7q-1.5 0-1.2-2Z"/>
+              <path fill="#8daaff" d="M11 3q.3-1.5 2-1.5h14c10 0 14 5 12 14-1.7 9-7.5 13-16 13h-5l-1.5 10H7Q5.5 38.5 6 37Z"/>
+              <path fill="#3b5ee8" d="M18 28.5 20 16q.3-2 2.5-2H33q3.8 0 6.3 1C38 23 33 28.5 23 28.5Z"/>
+            </svg>PayPal
+          </h2>
+          <span class="availability" id="paypal-state"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>Indisponível</span>
+        </div>
+        <p id="paypal-info">O botão abrirá a página de contribuição no PayPal assim que o endereço oficial for confirmado.</p>
+        <a id="paypal-link" class="btn" role="link" aria-disabled="true" aria-describedby="paypal-info" rel="noreferrer">
+          Contribuir com PayPal
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 4h6v6m0-6L9 15m0-10H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/></svg>
+        </a>
+      </section>
+    </div>
+    <div class="giving-note">
+      <svg width="25" height="25" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0l-1 1-1-1a5.5 5.5 0 0 0-7.8 7.8l8.8 8 8.8-8a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+      <h2>Gratuito para todos</h2>
+      <p>Todos os recursos e atualizações continuam gratuitos, com ou sem contribuição.</p>
+      <p>O Lume não processa pagamentos nem solicita dados bancários. <a href="privacidade.html">Saiba mais sobre privacidade</a>.</p>
+    </div>
   </div>
-  <h2>Gratuito para todos</h2>
-  <p>Todos recebem os mesmos recursos e atualizações, independentemente de qualquer contribuição. Compartilhar o Lume com amigos também ajuda o projeto.</p>
-  <h2>Como funciona</h2>
-  <p>Quando disponível, o botão abrirá uma página externa apenas se você clicar. Este site e o aplicativo não processam pagamentos nem solicitam dados pessoais ou financeiros.</p>
-  <a class="textlink" href="index.html">Conhecer o Lume <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
-</article>
 </main>
 <footer>
   <div class="wrap"><a class="brand" href="index.html" aria-label="Lume, página inicial"><img width="42" height="42" src="assets/lume.png" alt="">Lume</a>

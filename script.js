@@ -1,13 +1,11 @@
 'use strict';
 
 // Preencher somente com os endereços confirmados após a publicação.
-// A página apoio.html é independente do destino externo de contribuição.
 const links = Object.freeze({
   portable: null,
   installer: null,
   history: null,
-  hashes: null,
-  support: null
+  hashes: null
 });
 
 const files = {
@@ -21,7 +19,6 @@ function approved(key) {
   try {
     const url = new URL(links[key]);
     if (url.protocol !== 'https:' || url.username || url.password || url.port) return null;
-    if (key === 'support') return url.href;
     const root = '/JKsApps/lume-website/releases';
     const path = key === 'history' ? root : root + '/download/v1.6.0/' + files[key];
     if (url.origin === 'https://github.com' && url.pathname === path && !url.search && !url.hash) return url.href;

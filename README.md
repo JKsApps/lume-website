@@ -7,7 +7,7 @@ Site oficial do Lume, em português do Brasil. Projeto estático preparado para 
 ## Estado desta entrega
 
 - As páginas previstas são [Início](https://jksapps.github.io/lume-website/), [Apoio](https://jksapps.github.io/lume-website/apoio.html) e [Privacidade](https://jksapps.github.io/lume-website/privacidade.html). Esses endereços são metadados de publicação. A entrega local não confirma que o site está no ar.
-- O botão principal leva a Downloads. Os quatro links externos de distribuição e o de contribuição estão inativos. A navegação interna, o histórico resumido e as instruções de integridade continuam disponíveis.
+- O botão principal leva a Downloads. Os quatro links externos de distribuição, o Pix e o PayPal estão inativos. A navegação interna, o histórico resumido e as instruções de integridade continuam disponíveis.
 - O site é independente do código-fonte privado do aplicativo. Os binários públicos ficam nos anexos de uma versão do GitHub Releases.
 
 ## Prévia local
@@ -26,6 +26,7 @@ Abra [a prévia local](http://127.0.0.1:8000/). Encerre com Ctrl+C. Para testar 
 |---|---|
 | `index.html` | Apresentação, recursos, prévia, painéis, medições, downloads, instalação, histórico, dúvidas e apoio |
 | `apoio.html` | Página permanente para o botão futuro do aplicativo |
+| `apoio.js` | Configuração pública única e controles de Pix e PayPal, carregados somente na página de apoio |
 | `privacidade.html` | Tratamento de dados do site e do aplicativo |
 | `styles.css` | Layout responsivo, contraste, foco e movimento reduzido |
 | `script.js` | Destinos verificados, menu móvel, seletores, ampliação e prévia em Canvas |
@@ -51,6 +52,6 @@ Testes em Chrome Headless Shell 151, Edge 159, Brave 159 e Firefox 153, com o pr
 3. Troque os cinco destaques, os 12 ponteiros e os sete rastros. Teste mouse, toque e teclado. Confira a pausa após a reprodução e o modo de movimento reduzido.
 4. Verifique os três painéis ampliados e os textos alternativos. Desligue o JavaScript e confira a leitura do conteúdo, a navegação e as imagens pelos links.
 5. Confira a aba Rede e o console. Nenhum recurso deve depender de terceiros. A prévia não deve solicitar permissões, criar cookies ou enviar dados.
-6. Verifique a ausência de endereço nos controles pendentes. A página de apoio deve abrir sem redirecionar. Após uma publicação autorizada, repita a conferência de links e hashes descrita no guia.
+6. Verifique a ausência de endereço nos controles pendentes. Com a configuração inicial, confira que o Pix não solicita imagem nem acessa a área de transferência e que o PayPal não tem destino. Desative o JavaScript e confirme que os dois seguem inativos. Após uma publicação autorizada, repita a conferência descrita no guia.
 
 Não publique automaticamente. Não inclua o histórico Git, o código Rust, arquivos de configuração pessoal ou ferramentas de teste do aplicativo neste repositório.

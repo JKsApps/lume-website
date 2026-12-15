@@ -4,7 +4,7 @@ Procedimento manual para o responsável pelo projeto. Execute somente quando dec
 
 ## 1. Separar site e programa
 
-1. Extraia o ZIP do site em uma pasta vazia. Confirme que `index.html`, `styles.css`, `script.js`, `apoio.html`, `privacidade.html`, `.nojekyll`, os quatro documentos Markdown e `assets/` estão na raiz.
+1. Extraia o ZIP completo do site em uma pasta vazia. Confirme que `index.html`, `styles.css`, `script.js`, `apoio.html`, `apoio.js`, `privacidade.html`, `.nojekyll`, os quatro documentos Markdown e `assets/` estão na raiz.
 2. Guarde em outra pasta o instalador, o ZIP portátil e o manifesto exclusivo dos dois arquivos. A pasta local preparada para isso chama-se `lume-release-publico-1.6.0`.
 3. Nunca envie a pasta de trabalho inteira, o repositório privado do Lume, arquivos .rs, o ZIP de código-fonte do programa ou o manifesto privado. O GitHub disponibiliza [arquivos de código-fonte da tag](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases). A tag pública deve conter apenas o site.
 4. Revise o conteúdo antes de publicar. Todos os arquivos da raiz pública poderão ser lidos por terceiros.
@@ -24,7 +24,7 @@ Para um repositório remoto **novo e vazio**, abra o PowerShell na raiz extraíd
 ```powershell
 Get-ChildItem -Force
 git init -b main
-git add -- index.html apoio.html privacidade.html styles.css script.js assets .nojekyll AGENTS.md CHANGELOG.md README.md PUBLICACAO.md
+git add -- index.html apoio.html apoio.js privacidade.html styles.css script.js assets .nojekyll AGENTS.md CHANGELOG.md README.md PUBLICACAO.md
 git status --short
 git diff --cached --stat
 ```
@@ -93,7 +93,6 @@ Em `script.js`, substitua os quatro valores `null` correspondentes pelas URLs co
 | `installer` | Anexo EXE instalador |
 | `hashes` | Manifesto SHA256SUMS.txt |
 | `history` | Página geral de Releases do repositório público |
-| `support` | Manter null até autorização específica do canal externo |
 
 O validador exige HTTPS, o repositório com a grafia indicada, a tag e os nomes da versão. Os binários dependem do link do manifesto. Teste a cópia editada localmente, envie a alteração de `script.js` para **main** e confira a implantação. Verifique os quatro botões no site e repita a conferência dos arquivos baixados pelos links. Os links não são consultados automaticamente.
 
@@ -101,7 +100,18 @@ O validador exige HTTPS, o repositório com a grafia indicada, a tag e os nomes 
 
 Mantenha `apoio.html` no endereço permanente, mesmo sem meios de contribuição. Confirme em uma janela privada que o endereço público exato abre a página correta por HTTPS, sem login, erro, redirecionamento inesperado ou recursos quebrados. Confira o teclado e o celular.
 
-Somente após essa confirmação, o responsável poderá configurar o endereço da página de apoio na constante do aplicativo, em uma atualização separada do projeto privado. O site não modifica o programa. Para liberar o botão **Contribuir** no site, é necessária outra autorização com o endereço externo oficial. Defina `support` somente então. Nenhum dado de pagamento deve ser recebido pelo site.
+Somente após essa confirmação, o responsável poderá configurar o endereço da página de apoio na constante do aplicativo, em uma atualização separada do projeto privado. O site não modifica o programa.
+
+### Atualização da página de apoio
+
+Se o site da primeira edição já estiver publicado, adicione `apoio.js` na raiz e atualize `apoio.html`, `styles.css`, `script.js` e `privacidade.html`. Sincronize também os quatro documentos Markdown. Confira se a versão no GitHub já tem links de download ativos em `script.js`. Nesse caso, preserve os quatro valores confirmados ao incorporar as alterações. As imagens e a página inicial continuam iguais.
+
+O objeto `contribuicoes` no início de `apoio.js` concentra toda a configuração. Cada método começa com `autorizado: false` e valores `null`. Deixe assim até receber autorização expressa e material oficial próprio para divulgação pública. Tudo que entrar no repositório, inclusive em commits anteriores, poderá ser lido por terceiros. Nunca inclua credenciais, tokens, dados bancários privados ou capturas do aplicativo bancário.
+
+- **Pix** — use somente a imagem oficial do QR Code em PNG ou WebP, com nome simples e sem espaços, dentro de `assets/`. Em `pix.imagem`, indique o caminho relativo. Em `pix.copiaECola`, use o código completo fornecido para esse mesmo QR Code. Confira o conteúdo público dos dois, a correspondência e o destinatário antes de autorizar. O site faz uma verificação básica do formato e só exibe o conjunto quando a imagem carrega. Não decodifica a imagem nem confirma a titularidade.
+- **PayPal** — em `paypal.url`, use somente um endereço público HTTPS oficial e aprovado. A página aceita formatos restritos de perfil ou contribuição nos domínios paypal.com e paypal.me, incluindo www. Se o endereço oficial não se enquadrar, mantenha o botão inativo até a revisão do formato. Não use links temporários de sessão.
+- **Conferência** — altere `autorizado` para `true` apenas no método já confirmado. Teste a cópia e a seleção manual do código, confira o destino externo e valide a navegação com teclado e celular, sem efetuar pagamentos. O visitante nunca precisa contribuir para usar o Lume.
+- **Desativação** — retorne o campo correspondente para `false`, restaure os valores `null` e remova do site o arquivo de QR Code que estiver fora de uso. Desabilitar um controle não torna privados os dados publicados.
 
 ## 8. Atualizar ou reverter
 
