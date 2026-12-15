@@ -1,5 +1,11 @@
 # Histórico do site do Lume
 
+## Lume 1.7.0 · 15 dez 2026
+
+- Escolha português do Brasil, inglês, espanhol, chinês simplificado ou russo pelo globo. A mudança é imediata e mantém os efeitos ativos.
+- A seção Sobre reúne o site, o histórico e a consulta de versões estáveis. O download continua sob seu controle.
+- A consulta automática é opcional e vem desligada. Quando ativada, ocorre na abertura, no máximo uma vez a cada 24 horas. As configurações anteriores continuam compatíveis.
+
 ## Lume 1.6.1 · 15 de dezembro de 2026
 
 - Versão, tamanhos, instalação, correções e hashes atualizados. As medições de consumo e as imagens do painel continuam identificadas como 1.6.0. Os três anexos da versão v1.6.1 foram baixados e conferidos por tamanho e SHA-256. Os links funcionam sem JavaScript.

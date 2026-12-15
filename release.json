@@ -1,0 +1,27 @@
+{
+  "version": "1.7.0",
+  "title": "Lume 1.7.0 — Idiomas e atualizações",
+  "notes": "- Escolha português do Brasil, inglês, espanhol, chinês simplificado ou russo pelo globo. A mudança é imediata e mantém os efeitos ativos.\n- A seção Sobre reúne o site, o histórico e a consulta de versões estáveis. O download continua sob seu controle.\n- A consulta automática é opcional e vem desligada. Quando ativada, ocorre na abertura, no máximo uma vez a cada 24 horas. As configurações anteriores continuam compatíveis.",
+  "published_at": "2026-12-15T14:03:09Z",
+  "executable_bytes": 658432,
+  "assets": [
+    {
+      "name": "Lume-1.7.0-Instalador-Windows-x64.exe",
+      "bytes": 1048576,
+      "sha256": "5c84949305526de4bba273247cd32c3381a3e4f72b74523ba617094331a292b8",
+      "url": "https://github.com/JKsApps/lume-website/releases/download/v1.7.0/Lume-1.7.0-Instalador-Windows-x64.exe"
+    },
+    {
+      "name": "Lume-1.7.0-Portatil-Windows-x64.zip",
+      "bytes": 306122,
+      "sha256": "3500d23febe07096e23b0e6e093d277d153693221b012e1076a876aea7cd05a1",
+      "url": "https://github.com/JKsApps/lume-website/releases/download/v1.7.0/Lume-1.7.0-Portatil-Windows-x64.zip"
+    },
+    {
+      "name": "SHA256SUMS.txt",
+      "bytes": 208,
+      "sha256": "ad66ca0d8400062ac23bf89267eccf1f9634ad113f3c686693bef72bcd239350",
+      "url": "https://github.com/JKsApps/lume-website/releases/download/v1.7.0/SHA256SUMS.txt"
+    }
+  ]
+}

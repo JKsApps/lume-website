@@ -1,95 +1,20 @@
-# Publicar o Lume gratuitamente
+# Publicação do site oficial
 
-Procedimento manual para o responsável pelo projeto. Execute somente quando decidir publicar. O site é estático e usa o domínio fornecido pelo GitHub. O [GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages) está disponível para repositórios públicos no GitHub Free.
+O GitHub Pages publica a raiz de main em https://jksapps.github.io/lume-website/. Preserve .nojekyll, caminhos relativos, nomes com a capitalização exata e a página permanente apoio.html.
 
-## Atualização 1.6.1
+## Lançamentos
 
-Envie index.html, privacidade.html, script.js, CHANGELOG.md, PUBLICACAO.md e README.md para a raiz. Preserve imagens e arquivos de apoio.
+O mantenedor usa a automação local de distribuição. Após aprovação, a release estável recebe somente o instalador x64, o ZIP portátil e SHA256SUMS.txt. O repositório do site não recebe o código do aplicativo, seus logs ou ferramentas privadas.
 
-## 1. Separar site e programa
+O gerador confere os três downloads de Latest, lê a data de publicação e registra versão, notas, tamanhos em bytes, links e hashes em [release.json](release.json). Os links e o histórico já vêm no HTML estático. O navegador dispensa JavaScript e chamadas à API para baixar os pacotes. As medições mantêm a versão ensaiada.
 
-1. Extraia o ZIP completo do site em uma pasta vazia. Confirme que `index.html`, `styles.css`, `script.js`, `apoio.html`, `apoio.js`, `privacidade.html`, `.nojekyll`, os quatro documentos Markdown e as imagens estão na raiz.
-2. Guarde em outra pasta o instalador, o ZIP portátil e o manifesto exclusivo dos dois arquivos. A pasta local preparada para isso chama-se `lume-release-publico-1.6.1`.
-3. Nunca envie a pasta de trabalho inteira, o repositório privado do Lume, arquivos .rs, o ZIP de código-fonte do programa ou o manifesto privado. O GitHub disponibiliza [arquivos de código-fonte da tag](https://docs.github.com/en/repositories/releasing-projects-on-github/about-releases). A tag pública deve conter apenas o site.
-4. Revise o conteúdo antes de publicar. Todos os arquivos da raiz pública poderão ser lidos por terceiros.
+## Verificação e recuperação
 
-## 2. Colocar o site no repositório
+O mesmo gerador prepara [update.json](update.json) com a versão estável e a soma SHA-256 do manifesto. Esse documento pequeno serve ao botão de atualização do aplicativo. A consulta automática só ocorre com autorização do usuário. Não altere manualmente a ordem, os tipos ou o formato dos campos. Confirme a correspondência com release.json e a política de privacidade antes de considerar a implantação concluída.
 
-Acesse a conta **JKsApps**. Em **New repository**, escolha **lume-website** e **Public**. Para o primeiro envio, deixe desmarcada a criação de README, licença e .gitignore. Se o repositório já existir, examine o conteúdo e preserve o histórico. Nunca force o envio nem transforme o repositório privado do aplicativo em público.
+Confira o commit implantado no Pages, o HTML, o JSON, a página de apoio e os três downloads. No PowerShell, compare o resultado de `Get-FileHash -Algorithm SHA256 -LiteralPath CAMINHO` com o manifesto. Preserve as versões anteriores.
 
-### Pelo navegador
-
-Abra **uploading an existing file** ou **Add file → Upload files**. Arraste o conteúdo extraído, com os arquivos gráficos diretamente na raiz. Verifique que não surgiu uma pasta duplicada e que `index.html` aparece na raiz. Confirme o commit na branch **main**. Se o arquivo oculto não tiver sido enviado, use **Add file → Create new file**, digite `.nojekyll` e salve-o com uma linha vazia.
-
-### Alternativa com Git
-
-Para um repositório remoto **novo e vazio**, abra o PowerShell na raiz extraída, fora de qualquer repositório privado. Revise o resultado de cada etapa.
-
-```powershell
-Get-ChildItem -Force
-git init -b main
-git add -- index.html apoio.html apoio.js privacidade.html styles.css script.js *.webp *.png *.svg *.jpg .nojekyll AGENTS.md CHANGELOG.md README.md PUBLICACAO.md
-git status --short
-git diff --cached --stat
-```
-
-Somente após confirmar que a lista contém exclusivamente o site, execute os comandos de envio.
-
-```powershell
-git commit -m "Prepara o site oficial do Lume"
-git remote add origin https://github.com/JKsApps/lume-website.git
-git remote -v
-git push -u origin main
-```
-
-Para um repositório existente, clone a versão pública em uma pasta limpa, revise as diferenças e selecione os arquivos do site antes de criar um novo commit. Não substitua o histórico remoto.
-
-## 3. Ativar o GitHub Pages
-
-1. No repositório, abra **Settings → Pages**.
-2. Em **Build and deployment → Source**, selecione **Deploy from a branch**.
-3. Em **Branch**, selecione **main** e **/ (root)**. Clique em **Save**. Não é necessário configurar um domínio personalizado.
-4. Aguarde a conclusão da implantação em **Actions**. Consulte as [instruções do GitHub sobre a origem de publicação](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site).
-5. Em uma janela privada, abra os três endereços previstos. Verifique HTTPS, imagens e estilos, atualize cada página diretamente e teste o menu móvel.
-
-- [Página inicial](https://jksapps.github.io/lume-website/)
-- [Página de apoio](https://jksapps.github.io/lume-website/apoio.html)
-- [Privacidade](https://jksapps.github.io/lume-website/privacidade.html)
-
-Se aparecer 404, confira o estado da implantação, a branch, a pasta e as maiúsculas dos nomes. O caminho do projeto é `/lume-website/`. Não coloque o ZIP fechado na raiz.
-
-## 4. Verificar os anexos da 1.6.1
-
-Abra o PowerShell na pasta separada dos três arquivos públicos e execute a conferência abaixo. Interrompa a publicação se algum resultado divergir. Os executáveis 1.6.1 não têm assinatura digital. A comparação só é útil se a referência for confiável.
-
-```powershell
-$esperados = @{
-  'Lume-1.6.1-Portatil-Windows-x64.zip' = 'f38cd6555ff28a2a785c15a6cb7c767197d0c81876c82b3ec3697a620b997952'
-  'Lume-1.6.1-Instalador-Windows-x64.exe' = '2e415c51ee0150e4a2d74de1c5e57cbc0d859872102f73858b52c1150c47fe1c'
-}
-$linhas = @(Get-Content -LiteralPath .\SHA256SUMS.txt -ErrorAction Stop)
-if ($linhas.Count -ne 2) { throw 'Manifesto incorreto' }
-foreach ($nome in $esperados.Keys) {
-  $hash = (Get-FileHash -LiteralPath $nome -Algorithm SHA256 -ErrorAction Stop).Hash
-  if ($hash -ne $esperados[$nome] -or "$hash  $nome" -notin $linhas) {
-    throw "Falha de integridade em $nome"
-  }
-  Write-Output "Conferido $nome"
-}
-```
-
-## 5. Disponibilizar pelo GitHub Releases
-
-1. No repositório público **JKsApps/lume-website**, abra **Releases → Draft a new release** ou **Create a new release**. Consulte o [guia de versões do GitHub](https://docs.github.com/en/repositories/releasing-projects-on-github/managing-releases-in-a-repository).
-2. Crie a tag pública **v1.6.1** com destino **main** do site. Se a tag já existir, confira a versão existente e evite mover a tag. O título sugerido é **Lume 1.6.1 para Windows 11 x64**.
-3. Descreva as novidades, explique a diferença entre instalador e portátil e avise sobre a ausência de assinatura e a conferência SHA-256. Esclareça que os arquivos automáticos de código-fonte são do site.
-4. Anexe individualmente os dois arquivos verificados e **SHA256SUMS.txt**. Preserve os nomes exatos. Não envie a pasta inteira nem um ZIP adicional contendo os três arquivos.
-5. Revise em **Save draft**. Quando autorizar a disponibilização pública, escolha **Publish release**. Em uma janela privada, baixe outra vez os três anexos em uma pasta vazia e repita a etapa 4.
-6. Copie o endereço original de cada link na lista de anexos do GitHub. Evite copiar endereços temporários de redirecionamento. Copie também a URL da lista de todas as versões.
-
-## 6. Conferir os controles
-
-Os links da versão v1.6.1 já foram validados. Nas próximas versões, confira os anexos e atualize os endereços, tamanhos e hashes na seção Downloads de index.html. Teste também sem JavaScript.
+Em caso de falha, retome o lançamento autorizado pelo mantenedor. Para desfazer um problema no site, peça autorização e reverta somente o commit de publicação com git revert. Confirme a nova implantação. Não mova tags, substitua anexos ou modifique os meios de apoio durante um lançamento.
 
 ## 7. Apoio voluntário
 
@@ -111,9 +36,3 @@ Para trocar os dados, desative primeiro o método correspondente. Verifique o ma
 - **PayPal** — em `paypal.url`, use somente um endereço público HTTPS oficial e aprovado. A página aceita formatos restritos de perfil ou contribuição nos domínios paypal.com e paypal.me, incluindo www. Se o endereço oficial não se enquadrar, mantenha o botão inativo até a revisão do formato. Não use links temporários de sessão.
 - **Conferência** — altere `autorizado` para `true` apenas no método já confirmado. Teste a cópia e a seleção manual do código, confira o destino externo e valide a navegação com teclado e celular, sem efetuar pagamentos. O visitante nunca precisa contribuir para usar o Lume.
 - **Desativação** — retorne o campo correspondente para `false`, restaure os valores `null` e remova do site o arquivo de QR Code que estiver fora de uso. Desabilitar um controle não torna privados os dados publicados.
-
-## 8. Atualizar ou reverter
-
-Para cada nova versão, atualize nomes, tag, tamanhos, manifesto, textos, capturas e dados medidos. Mantenha os destinos ainda não validados sem href. Preserve a página de apoio, mantenha as versões anteriores acessíveis e registre a mudança em CHANGELOG.md. Execute a lista de testes do README.
-
-Se um link falhar, remova o endereço afetado e envie a correção para **main**. Se a integridade de um binário for questionada, suspenda os downloads, revise a versão no GitHub Releases e aguarde nova verificação. Para desfazer uma publicação do site, reverta o commit problemático com um novo commit, sem apagar o histórico.
