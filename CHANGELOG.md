@@ -1,5 +1,10 @@
 # Histórico do site do Lume
 
+## Correção da demonstração de rastro · 15 de dezembro de 2026
+
+- Partículas do rastro geradas somente por movimento real. Cliques parados e teclado não criam trajetórias artificiais.
+- Prévia inicial retirada ao interagir. Expiração, troca de modos e movimento reduzido limpam os efeitos, mantendo o desenho original e o processamento sob demanda.
+
 ## Acabamento final · 15 de dezembro de 2026
 
 - Página 404 com cinco idiomas, navegação consistente e suporte a endereços inexistentes em subpastas.

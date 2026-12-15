@@ -94,7 +94,7 @@ function demo() {
   const backdrop = document.createElement('canvas'), bg = backdrop.getContext('2d');
   const pointer = new Image(), trail = new Image();
   let mode = 'trail', w, h, dpr, x, y, visible = false, frame = 0, start = 0;
-  let particles = [], preview = true;
+  let particles = [], preview = true, interacted = false, lastPoint = null;
   const tau = Math.PI * 2;
   const arc = (c, a, b, radius) => { c.beginPath(); c.arc(a,b,radius,0,tau); };
   stage.hidden = $('.modes').hidden = $('.options').hidden = false;
@@ -123,12 +123,12 @@ function demo() {
     canvas.width = backdrop.width = Math.round(w*dpr);
     canvas.height = backdrop.height = Math.round(h*dpr);
     ctx.setTransform(dpr,0,0,dpr,0,0);
-    x = w*.55; y = h*.45; preview = true;
+    x = w*.55; y = h*.45; preview = !interacted;
     paintBackground(); request();
   }
   function stop() {
     cancelAnimationFrame(frame);
-    frame = start = 0; particles = [];
+    frame = start = 0; particles = []; lastPoint = null;
   }
   function request() {
     if (!frame && visible && !document.hidden && w) frame = requestAnimationFrame(draw);
@@ -138,8 +138,8 @@ function demo() {
     frame = 0;
     ctx.drawImage(backdrop,0,0,w,h);
     const time = start ? (now-start)/900 : 1;
-    const t = reduced.matches || preview ? .22 : Math.max(0,Math.min(1,time));
-    const staticPose = preview || reduced.matches;
+    const t = preview || (reduced.matches && time<1) ? .22 : Math.max(0,Math.min(1,time));
+    const staticPose = preview;
     if (mode === 'trail' && ready(trail)) {
       if (staticPose) {
         for (let i=1;i<10;i++) {
@@ -152,7 +152,7 @@ function demo() {
         for (const p of particles) {
           const age=(now-p.born)/650;
           ctx.globalAlpha=1-age;
-          ctx.drawImage(trail,p.x-14,p.y-14-age*18,28,28);
+          ctx.drawImage(trail,p.x-14,p.y-14-(reduced.matches ? 0 : age*18),28,28);
         }
       }
       ctx.globalAlpha=1;
@@ -197,19 +197,27 @@ function demo() {
   function interact(event, press) {
     if (!visible || (!press && (mode==='click' || mode==='jelly'))) return;
     const box=canvas.getBoundingClientRect();
-    const nx=event ? event.clientX-box.left : w*.5, ny=event ? event.clientY-box.top : h*.45;
+    const nx=event ? (event.clientX-box.left)*w/box.width : x;
+    const ny=event ? (event.clientY-box.top)*h/box.height : y;
     const now=performance.now();
-    if (mode==='trail' && !reduced.matches) {
-      if (press) {
-        for(let i=0;i<10;i++) particles.push({x:nx-i*18,y:ny+Math.sin(i*.6)*22,born:now-i*35});
-      } else if (Math.hypot(nx-x,ny-y)>5) particles.push({x:nx,y:ny,born:now});
+    if (preview) particles=[];
+    if (mode==='trail' && event && !press) {
+      if (lastPoint && Math.hypot(nx-lastPoint.x,ny-lastPoint.y)>5) {
+        particles.push({x:nx,y:ny,born:now});
+      }
       if (particles.length>40) particles.splice(0,particles.length-40);
     }
-    x=nx;y=ny;preview=false;
+    lastPoint=event ? {x:nx,y:ny} : null;
+    x=nx;y=ny;preview=false;interacted=true;
     if (press && (mode==='click' || mode==='jelly')) start=now;
     request();
   }
   stage.onpointermove = e => interact(e,false);
+  stage.onpointerenter = e => {
+    const box=canvas.getBoundingClientRect();
+    lastPoint={x:(e.clientX-box.left)*w/box.width,y:(e.clientY-box.top)*h/box.height};
+  };
+  stage.onpointerleave = stage.onpointercancel = () => { lastPoint=null; };
   stage.onpointerdown = e => { if (e.button===0) interact(e,true); };
   stage.onclick = e => { if (!e.detail) interact(null,true); };
   for(const select of all('.options select')) select.onchange=()=>{
