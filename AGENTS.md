@@ -8,5 +8,5 @@
 - Trate todos os arquivos desta pasta como públicos. Não importe fontes Rust, histórico privado, artefatos de compilação, credenciais, identificadores pessoais ou o pacote de fontes do aplicativo.
 - Use apenas medições verificáveis com cenário e limites. Não deduza economia de energia, GPU, FPS ou ganhos globais a partir de ensaios isolados.
 - Mantenha os downloads não confirmados como null em script.js. Exija HTTPS, origem e caminhos corretos nos downloads e confira SHA-256.
-- Mantenha exclusivamente Pix e PayPal em apoio.js, com autorização independente e desabilitados por padrão. Aceite somente QR Code local e código público Pix conferidos, ou endereço público oficial do PayPal. Não gere dados fictícios. Nunca ative automaticamente o botão no aplicativo.
+- Mantenha exclusivamente Pix e PayPal em apoio.js, com autorização independente. O Pix atual foi autorizado. Valide a imagem original, a chave e o CRC antes de qualquer troca. Mantenha o PayPal inativo até autorização do endereço público oficial. Não gere dados fictícios. Nunca ative automaticamente o botão no aplicativo.
 - Teste segundo README.md, revise o conteúdo do ZIP e atualize o histórico em mudanças relevantes. Nunca publique, faça push, crie releases ou mude permissões sem autorização explícita.

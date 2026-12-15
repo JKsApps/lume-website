@@ -1,5 +1,11 @@
 # Histórico do site do Lume
 
+## 15 de dezembro de 2026 · Pix habilitado localmente
+
+- QR Code original preservado. Chave aleatória e CRC-16 conferidos localmente. O Pix Copia e Cola reproduz o conteúdo da imagem, sem valor fixo.
+- Botões separados para chave e código, confirmação acessível e seleção manual quando a cópia automática falha.
+- PayPal permanece desabilitado com a indicação “Disponível em breve”. Todos os recursos continuam gratuitos.
+
 ## 15 de dezembro de 2026 · Apoio por Pix e PayPal
 
 - Dois cartões responsivos substituem o link genérico de apoio. Ambos permanecem desabilitados até a autorização dos dados oficiais.

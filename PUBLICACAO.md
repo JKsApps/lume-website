@@ -104,9 +104,13 @@ Somente após essa confirmação, o responsável poderá configurar o endereço 
 
 ### Atualização da página de apoio
 
-Se o site da primeira edição já estiver publicado, adicione `apoio.js` na raiz e atualize `apoio.html`, `styles.css`, `script.js` e `privacidade.html`. Sincronize também os quatro documentos Markdown. Confira se a versão no GitHub já tem links de download ativos em `script.js`. Nesse caso, preserve os quatro valores confirmados ao incorporar as alterações. As imagens e a página inicial continuam iguais.
+Para atualizar a edição com os dois cartões desabilitados, adicione **assets/pix-qrcode.png** e substitua **apoio.html**, **apoio.js**, **styles.css** e **privacidade.html**. Sincronize os quatro documentos Markdown. Preserve os links de download já configurados. Se partir da edição com botão genérico, atualize também **script.js**, mantendo os valores confirmados de download.
 
-O objeto `contribuicoes` no início de `apoio.js` concentra toda a configuração. Cada método começa com `autorizado: false` e valores `null`. Deixe assim até receber autorização expressa e material oficial próprio para divulgação pública. Tudo que entrar no repositório, inclusive em commits anteriores, poderá ser lido por terceiros. Nunca inclua credenciais, tokens, dados bancários privados ou capturas do aplicativo bancário.
+O objeto **contribuicoes** em **apoio.js** contém a configuração pública. O Pix está autorizado com a imagem original e o conteúdo completo extraído dela. A chave vem desse mesmo código. O PayPal permanece com autorização falsa e URL nula.
+
+O QR Code atual tem SHA-256 **650c6c82466aa8454762fa4132bd6039a6c0c35f2038b50daab1b26cf910771e**. Confira o arquivo com `Get-FileHash .\assets\pix-qrcode.png -Algorithm SHA256`. O conteúdo Pix torna públicos a chave, o nome e a cidade do recebedor. Não acrescente credenciais ou dados bancários privados.
+
+Para trocar os dados, desative primeiro o método correspondente. Verifique o material oficial antes de reativá-lo.
 
 - **Pix** — use somente a imagem oficial do QR Code em PNG ou WebP, com nome simples e sem espaços, dentro de `assets/`. Em `pix.imagem`, indique o caminho relativo. Em `pix.copiaECola`, use o código completo fornecido para esse mesmo QR Code. Confira o conteúdo público dos dois, a correspondência e o destinatário antes de autorizar. O site faz uma verificação básica do formato e só exibe o conjunto quando a imagem carrega. Não decodifica a imagem nem confirma a titularidade.
 - **PayPal** — em `paypal.url`, use somente um endereço público HTTPS oficial e aprovado. A página aceita formatos restritos de perfil ou contribuição nos domínios paypal.com e paypal.me, incluindo www. Se o endereço oficial não se enquadrar, mantenha o botão inativo até a revisão do formato. Não use links temporários de sessão.

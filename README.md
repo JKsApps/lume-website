@@ -7,7 +7,7 @@ Site oficial do Lume, em português do Brasil. Projeto estático preparado para 
 ## Estado desta entrega
 
 - As páginas previstas são [Início](https://jksapps.github.io/lume-website/), [Apoio](https://jksapps.github.io/lume-website/apoio.html) e [Privacidade](https://jksapps.github.io/lume-website/privacidade.html). Esses endereços são metadados de publicação. A entrega local não confirma que o site está no ar.
-- O botão principal leva a Downloads. Os quatro links externos de distribuição, o Pix e o PayPal estão inativos. A navegação interna, o histórico resumido e as instruções de integridade continuam disponíveis.
+- O botão principal leva a Downloads. Os quatro links externos de distribuição seguem inativos. O Pix está habilitado na página de apoio e o PayPal permanece indisponível.
 - O site é independente do código-fonte privado do aplicativo. Os binários públicos ficam nos anexos de uma versão do GitHub Releases.
 
 ## Prévia local
@@ -52,6 +52,6 @@ Testes em Chrome Headless Shell 151, Edge 159, Brave 159 e Firefox 153, com o pr
 3. Troque os cinco destaques, os 12 ponteiros e os sete rastros. Teste mouse, toque e teclado. Confira a pausa após a reprodução e o modo de movimento reduzido.
 4. Verifique os três painéis ampliados e os textos alternativos. Desligue o JavaScript e confira a leitura do conteúdo, a navegação e as imagens pelos links.
 5. Confira a aba Rede e o console. Nenhum recurso deve depender de terceiros. A prévia não deve solicitar permissões, criar cookies ou enviar dados.
-6. Verifique a ausência de endereço nos controles pendentes. Com a configuração inicial, confira que o Pix não solicita imagem nem acessa a área de transferência e que o PayPal não tem destino. Desative o JavaScript e confirme que os dois seguem inativos. Após uma publicação autorizada, repita a conferência descrita no guia.
+6. Confira a leitura do QR Code, a cópia da chave e do Pix Copia e Cola e a seleção manual quando a cópia falhar. Confirme que o PayPal continua sem destino. Sem JavaScript ou sem imagem, o Pix deve permanecer inativo. Confira os dados sem concluir transações.
 
 Não publique automaticamente. Não inclua o histórico Git, o código Rust, arquivos de configuração pessoal ou ferramentas de teste do aplicativo neste repositório.
