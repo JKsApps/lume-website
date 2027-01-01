@@ -1,5 +1,10 @@
 # Histórico do site do Lume
 
+## Lume 1.8.1 · 1 jan 2027
+
+- As janelas auxiliares de efeitos são identificadas ao Shell do Windows para evitar seu reconhecimento indevido como tela cheia e a ativação associada do Não Incomodar.
+- Preservadas as preferências de notificações, a exclusão de jogos e a continuidade dos efeitos.
+
 ## Lume 1.8.0 · 1 jan 2027
 
 - DirectX 11 para os efeitos existentes, com GDI clássico e fallback.
