@@ -1,27 +1,27 @@
 {
-  "version": "1.7.1",
-  "title": "Lume 1.7.1 — Gelatina em tempo real",
-  "notes": "- A gelatina acompanha a área sob o clique enquanto menus e janelas desaparecem, sem manter a imagem do início da animação.\n- O Lume renova apenas a região da deformação e descarta capturas de cliques anteriores. A física, a duração e os controles permanecem iguais.\n- A captura da gelatina sem lupa termina com o efeito. Os modos Texto nítido e lupa nativa mantêm suas próprias formas de ampliação.",
-  "published_at": "2026-12-15T18:29:46Z",
-  "executable_bytes": 687104,
+  "version": "1.8.0",
+  "title": "Lume 1.8.0 — Graphics Engine Update",
+  "notes": "- DirectX 11 para os efeitos existentes, com GDI clássico e fallback.\n- Seis perfis gráficos, três modos de FPS, diagnóstico e recuperação.\n- Melhorias de continuidade dos rastros, captura regional, Gelatina e lupa.\n- Exclusão de jogos reconhecidos em primeiro plano, com restauração do cursor e retomada limpa dos efeitos fora do jogo.\n- Preferências anteriores preservadas e cinco idiomas disponíveis.",
+  "published_at": "2027-01-01T14:40:08Z",
+  "executable_bytes": 938496,
   "assets": [
     {
-      "name": "Lume-1.7.1-Instalador-Windows-x64.exe",
-      "bytes": 1077248,
-      "sha256": "66809866ea5dd76ad325ccc6c07da198834ce5f29302f288be1d41bacc225737",
-      "url": "https://github.com/JKsApps/lume-website/releases/download/v1.7.1/Lume-1.7.1-Instalador-Windows-x64.exe"
+      "name": "Lume-1.8.0-Instalador-Windows-x64.exe",
+      "bytes": 1328640,
+      "sha256": "3b6651cddf4645541e4642ea9da751d1996fcf4857e5bd741a827de391314f0b",
+      "url": "https://github.com/JKsApps/lume-website/releases/download/v1.8.0/Lume-1.8.0-Instalador-Windows-x64.exe"
     },
     {
-      "name": "Lume-1.7.1-Portatil-Windows-x64.zip",
-      "bytes": 318983,
-      "sha256": "223d0a3c07c44f6df438cad6e63a1f4e793ae1e45769ab8d2b75a673f08d4e43",
-      "url": "https://github.com/JKsApps/lume-website/releases/download/v1.7.1/Lume-1.7.1-Portatil-Windows-x64.zip"
+      "name": "Lume-1.8.0-Portatil-Windows-x64.zip",
+      "bytes": 446706,
+      "sha256": "4e1a4137f236888fda8947531cae56046a6eee2e12ebcff2bb9399de4159b90c",
+      "url": "https://github.com/JKsApps/lume-website/releases/download/v1.8.0/Lume-1.8.0-Portatil-Windows-x64.zip"
     },
     {
       "name": "SHA256SUMS.txt",
       "bytes": 208,
-      "sha256": "c8ffdade0ef1ef94ada72a0c71256889a03349705c569fbaf6341200b23a3d59",
-      "url": "https://github.com/JKsApps/lume-website/releases/download/v1.7.1/SHA256SUMS.txt"
+      "sha256": "b1788dadf0b82aec092315d4b5c977982da90dbb32486b152879d884f552cf86",
+      "url": "https://github.com/JKsApps/lume-website/releases/download/v1.8.0/SHA256SUMS.txt"
     }
   ]
 }

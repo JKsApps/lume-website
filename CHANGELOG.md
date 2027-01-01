@@ -1,5 +1,13 @@
 # Histórico do site do Lume
 
+## Lume 1.8.0 · 1 jan 2027
+
+- DirectX 11 para os efeitos existentes, com GDI clássico e fallback.
+- Seis perfis gráficos, três modos de FPS, diagnóstico e recuperação.
+- Melhorias de continuidade dos rastros, captura regional, Gelatina e lupa.
+- Exclusão de jogos reconhecidos em primeiro plano, com restauração do cursor e retomada limpa dos efeitos fora do jogo.
+- Preferências anteriores preservadas e cinco idiomas disponíveis.
+
 ## Painéis do Lume 1.7.1 · 15 de dezembro de 2026
 
 - Capturas reais de Lupa, Seta e efeitos, Gelatina e Idioma e Sobre, em português e em resolução original. O vídeo continua identificado como demonstração da versão 1.4.
